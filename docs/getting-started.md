@@ -55,6 +55,7 @@ On the extension Options page scroll down to "SilverBullet Connection".
       - Protocol = `http`, Port = `27123`
       - Protocol = `https`, Port = `27124`
       - make sure to set the "API-Key"
+   - Enter the SilverBullet **Space Name** (for example, `notes`). The extension uses it as the URL path prefix for REST API requests.
 4. The extension will try to connect to your search provider and lets you know via a toast message once connection has been established.
 
 *✅ Everything set up! Happy browsing and note-taking while using the extension*

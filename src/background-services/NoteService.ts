@@ -1,5 +1,6 @@
 import {defineProxyService} from '@webext-core/proxy-service';
 import type {AcceptHeader, ContentTypeHeader, LocalRestNoteMatch, NoteMatch, OmniSearchNoteMatch, SearchProvider} from "../types.js";
+import {getSilverBulletSpaceUrl, throwIfResponseNotOk} from "../restApi.js";
 
 class NoteService {
 
@@ -7,20 +8,22 @@ class NoteService {
     //
     // }
 
-    async fetchJsonQuery(query: Object|string, {apiKey, restApiProtocol, restApiPort, provider}: {
+    async fetchJsonQuery(query: Object|string, {apiKey, restApiProtocol, restApiPort, vault, provider}: {
         apiKey: string,
         restApiProtocol: string,
         restApiPort: number,
+        vault: string,
         provider?: SearchProvider,
     }, contentType: ContentTypeHeader = 'application/vnd.olrapi.jsonlogic+json'): Promise<any[]> {
         if (provider === 'silverbullet-rest') {
             const search = typeof query === 'string' ? query : '';
-            return this.fetchSilverBulletSearch(search, {apiKey, restApiProtocol, restApiPort, matchCount: 3});
+            return this.fetchSilverBulletSearch(search, {apiKey, restApiProtocol, restApiPort, matchCount: 3, vault});
         }
         const options = {...this.getLocalRestApiOptions(apiKey), method: 'POST', body: typeof query === 'object' ? JSON.stringify(query) : query};
         options.headers['Content-Type'] = contentType;
-        const url = restApiProtocol + '127.0.0.1:' + restApiPort + '/search/';
+        const url = getSilverBulletSpaceUrl(restApiProtocol, restApiPort, vault) + '/search/';
         const resp = await fetch(url, options);
+        await throwIfResponseNotOk(resp, 'SilverBullet search');
         return await resp.json();
     }
 
@@ -37,15 +40,16 @@ class NoteService {
         // return data;
     }
 
-    async fetchNote(fileName: string, {apiKey, restApiProtocol, restApiPort}: {
+    async fetchNote(fileName: string, {apiKey, restApiProtocol, restApiPort, vault}: {
         apiKey: string,
         restApiProtocol: string,
         restApiPort: number,
         vault: string
     }, accept: AcceptHeader = 'text/markdown'): Promise<string> {
         const options = this.getLocalRestApiOptions(apiKey);
-        const url = restApiProtocol + '127.0.0.1:' + restApiPort + '/.fs/' + encodeURI(fileName);
+        const url = getSilverBulletSpaceUrl(restApiProtocol, restApiPort, vault) + '/.fs/' + encodeURI(fileName);
         const resp = await fetch(url, options);
+        await throwIfResponseNotOk(resp, 'Fetching note');
         return await resp.text();
 
         // const data = await resp.text();
@@ -53,7 +57,7 @@ class NoteService {
         // return data;
     }
 
-    async writeNote(fileName: string, content: string, {apiKey, restApiProtocol, restApiPort}: {
+    async writeNote(fileName: string, content: string, {apiKey, restApiProtocol, restApiPort, vault}: {
         apiKey: string,
         restApiProtocol: string,
         restApiPort: number,
@@ -61,15 +65,16 @@ class NoteService {
     }): Promise<void> {
         const options = { ...this.getLocalRestApiOptions(apiKey), method: 'PUT', body: content};
         options.headers['Content-Type'] = 'text/markdown';
-        const url = restApiProtocol + '127.0.0.1:' + restApiPort + '/.fs/' + encodeURI(fileName);
+        const url = getSilverBulletSpaceUrl(restApiProtocol, restApiPort, vault) + '/.fs/' + encodeURI(fileName);
         const resp = await fetch(url, options);
+        await throwIfResponseNotOk(resp, 'Saving note');
 
         // const data = await resp.json();
         // console.log(data);
         // return data;
     }
 
-    async appendNote(fileName: string, content: string, {apiKey, restApiProtocol, restApiPort}: {
+    async appendNote(fileName: string, content: string, {apiKey, restApiProtocol, restApiPort, vault}: {
         apiKey: string,
         restApiProtocol: string,
         restApiPort: number,
@@ -77,19 +82,20 @@ class NoteService {
     }): Promise<void> {
         const options = { ...this.getLocalRestApiOptions(apiKey), method: 'POST', body: content};
         options.headers['Content-Type'] = 'text/markdown';
-        const url = restApiProtocol + '127.0.0.1:' + restApiPort + '/.fs/' + encodeURI(fileName);
+        const url = getSilverBulletSpaceUrl(restApiProtocol, restApiPort, vault) + '/.fs/' + encodeURI(fileName);
         const current = await fetch(url, this.getLocalRestApiOptions(apiKey));
-        const existing = current.ok ? await current.text() : '';
+        if (current.status !== 404) await throwIfResponseNotOk(current, 'Fetching note to append');
+        const existing = current.status === 404 ? '' : await current.text();
         const appendOptions = { ...this.getLocalRestApiOptions(apiKey), method: 'PUT', body: existing + content};
         appendOptions.headers['Content-Type'] = 'text/markdown';
-        await fetch(url, appendOptions);
+        await throwIfResponseNotOk(await fetch(url, appendOptions), 'Appending to note');
 
         // const data = await resp.json();
         // console.log(data);
         // return data;
     }
 
-    async writePeriodicNote(content: string, {apiKey, restApiProtocol, restApiPort}: {
+    async writePeriodicNote(content: string, {apiKey, restApiProtocol, restApiPort, vault}: {
         apiKey: string,
         restApiProtocol: string,
         restApiPort: number,
@@ -97,15 +103,16 @@ class NoteService {
     }, period: string = 'daily'): Promise<void> {
         const options = { ...this.getLocalRestApiOptions(apiKey), method: 'PUT', body: content};
         options.headers['Content-Type'] = 'text/markdown';
-        const url = restApiProtocol + '127.0.0.1:' + restApiPort + '/.fs/' + encodeURI(period + '.md');
+        const url = getSilverBulletSpaceUrl(restApiProtocol, restApiPort, vault) + '/.fs/' + encodeURI(period + '.md');
         const resp = await fetch(url, options);
+        await throwIfResponseNotOk(resp, 'Saving periodic note');
 
         // const data = await resp.json();
         // console.log(data);
         // return data;
     }
 
-    async appendPeriodicNote(content: string, {apiKey, restApiProtocol, restApiPort}: {
+    async appendPeriodicNote(content: string, {apiKey, restApiProtocol, restApiPort, vault}: {
         apiKey: string,
         restApiProtocol: string,
         restApiPort: number,
@@ -113,32 +120,35 @@ class NoteService {
     }, period: string = 'daily'): Promise<void> {
         const options = { ...this.getLocalRestApiOptions(apiKey), method: 'POST', body: content};
         options.headers['Content-Type'] = 'text/markdown';
-        const url = restApiProtocol + '127.0.0.1:' + restApiPort + '/.fs/' + encodeURI(period + '.md');
+        const url = getSilverBulletSpaceUrl(restApiProtocol, restApiPort, vault) + '/.fs/' + encodeURI(period + '.md');
         const current = await fetch(url, this.getLocalRestApiOptions(apiKey));
-        const existing = current.ok ? await current.text() : '';
+        if (current.status !== 404) await throwIfResponseNotOk(current, 'Fetching periodic note to append');
+        const existing = current.status === 404 ? '' : await current.text();
         const appendOptions = { ...this.getLocalRestApiOptions(apiKey), method: 'PUT', body: existing + content};
         appendOptions.headers['Content-Type'] = 'text/markdown';
-        await fetch(url, appendOptions);
+        await throwIfResponseNotOk(await fetch(url, appendOptions), 'Appending to periodic note');
 
         // const data = await resp.json();
         // console.log(data);
         // return data;
     }
 
-    async fetchPeriodic({apiKey, restApiProtocol, restApiPort}:{apiKey: string, restApiProtocol: string, restApiPort: number}, period: string = 'daily', accept: AcceptHeader = 'text/markdown'): Promise<string> {
+    async fetchPeriodic({apiKey, restApiProtocol, restApiPort, vault}:{apiKey: string, restApiProtocol: string, restApiPort: number, vault: string}, period: string = 'daily', accept: AcceptHeader = 'text/markdown'): Promise<string> {
         const options = this.getLocalRestApiOptions(apiKey);
         // @ts-ignore
         options.headers['Accept'] = accept;
-        const url = restApiProtocol + '127.0.0.1:' + restApiPort + '/.fs/' + encodeURI(period + '.md');
+        const url = getSilverBulletSpaceUrl(restApiProtocol, restApiPort, vault) + '/.fs/' + encodeURI(period + '.md');
         const resp = await fetch(url, options);
+        await throwIfResponseNotOk(resp, 'Fetching periodic note');
         const data: string = await resp.text();
         return data;
     }
 
-    async fetchMetaData({apiKey, restApiProtocol, restApiPort}:{apiKey: string, restApiProtocol: string, restApiPort: number}): Promise<any> {
+    async fetchMetaData({apiKey, restApiProtocol, restApiPort, vault}:{apiKey: string, restApiProtocol: string, restApiPort: number, vault: string}): Promise<any> {
         const options = this.getLocalRestApiOptions(apiKey);
-        const url = restApiProtocol + '127.0.0.1:' + restApiPort;
+        const url = getSilverBulletSpaceUrl(restApiProtocol, restApiPort, vault);
         const resp = await fetch(url, options);
+        await throwIfResponseNotOk(resp, 'Fetching SilverBullet metadata');
         const data: any = await resp.json();
         return data;
     }
@@ -171,13 +181,14 @@ class NoteService {
         provider?: SearchProvider
     }): Promise<NoteMatch[]> {
         if (provider === 'silverbullet-rest') {
-            return this.fetchSilverBulletSearch(query, {apiKey, restApiProtocol, restApiPort, matchCount});
+            return this.fetchSilverBulletSearch(query, {apiKey, restApiProtocol, restApiPort, matchCount, vault});
         }
         const options = this.getLocalRestApiOptions(apiKey);
         options.method = 'POST';
-        const url = restApiProtocol + '127.0.0.1:' + restApiPort + '/search/simple/?query=' + encodeURIComponent(query) + '&contextLength=' + contextLength;
+        const url = getSilverBulletSpaceUrl(restApiProtocol, restApiPort, vault) + '/search/simple/?query=' + encodeURIComponent(query) + '&contextLength=' + contextLength;
 
         const resp = await fetch(url, options);
+        await throwIfResponseNotOk(resp, 'SilverBullet search');
         const data: LocalRestNoteMatch[] = await resp.json();
 
         const match = query?.toLowerCase();
@@ -192,23 +203,22 @@ class NoteService {
         return data.map(note => this.mapLocalRestToNoteMatch(note, {matchCount, vault}))
     }
 
-    async fetchSilverBulletSearch(query: string, {apiKey, restApiProtocol, restApiPort, matchCount}: {
+    async fetchSilverBulletSearch(query: string, {apiKey, restApiProtocol, restApiPort, matchCount, vault}: {
         apiKey: string,
         restApiProtocol: string,
         restApiPort: number,
-        matchCount: number
+        matchCount: number,
+        vault: string
     }): Promise<NoteMatch[]> {
-        const url = restApiProtocol + '127.0.0.1:' + restApiPort + '/.search/query';
+        const url = getSilverBulletSpaceUrl(restApiProtocol, restApiPort, vault) + '/.search/query';
         const options = this.getLocalRestApiOptions(apiKey);
         options.method = 'POST';
         options.headers['Content-Type'] = 'application/json';
         (options.headers as Record<string, string>)['X-Await-Index'] = '1';
         const resp = await fetch(url, {...options, body: JSON.stringify({query, mode: 'words', scope: 'pages', limit: 50})});
-        if (!resp.ok) {
-            throw new Error('SilverBullet search failed: ' + resp.status);
-        }
+        await throwIfResponseNotOk(resp, 'SilverBullet search');
         const data = await resp.json();
-        const baseUrl = restApiProtocol + '127.0.0.1:' + restApiPort;
+        const baseUrl = getSilverBulletSpaceUrl(restApiProtocol, restApiPort, vault);
         return (data.items ?? []).map((item: any, index: number) => {
             const fileName = item.page.endsWith('.md') ? item.page : item.page + '.md';
             const baseName = fileName.replace(/\.md$/, '').split('/').pop() ?? item.page;
@@ -238,8 +248,9 @@ class NoteService {
             }
         };
 
-        const url = protocol + 'localhost:' + port + '/search?q=' + query;
+        const url = protocol + 'localhost:' + port + '/' + encodeURIComponent(vault) + '/search?q=' + encodeURIComponent(query);
         const resp = await fetch(url, options);
+        await throwIfResponseNotOk(resp, 'Omnisearch');
         const data: OmniSearchNoteMatch[] = await resp.json();
 
         return data.map(note => this.mapOmniSearchToNoteMatch(note, {matchCount, vault}));

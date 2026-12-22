@@ -579,13 +579,13 @@
           <div class="mb-6">
             <label for="vault"
                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-100">
-              SilverBullet Space Name (optional)</label>
+              SilverBullet Space Name *</label>
             <input v-model="store.vault" type="text" id="vault" name="vault"
-                   placeholder="MyAwesomeSecondBrain"
+                   placeholder="notes"
                    :class="store?.vault?.length != 0 ? 'w-3/4' : 'w-full'"
                    class="inline shadow-xs bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500 dark:shadow-sm-light"
                    required/>
-            <a id="openVault" v-if="store?.vault?.length != 0" :href="store.restApiProtocol + '127.0.0.1:' + store.restApiPort"
+            <a id="openVault" v-if="store?.vault?.length != 0" :href="spaceUrl"
                class="ml-2 w-1/4 focus:outline-hidden text-white bg-purple-700 hover:bg-purple-silverbullet focus:ring-4 focus:ring-purple-300 font-medium rounded-lg text-sm px-5 py-2.5 mt-2 dark:bg-purple-600 dark:hover:bg-purple-700 dark:focus:ring-purple-900">
               Test Open SilverBullet</a>
           </div>
@@ -678,6 +678,7 @@ import {proxyToPlainObject} from '../firefox-util.js';
 import MarkdownRenderer from './MarkdownRenderer.vue';
 import ToggleInput from './ToggleInput.vue';
 import OpenLink from './icons/OpenLink.vue';
+import {getSilverBulletSpaceUrl} from '../restApi.js';
 
 type NavItem = {
   name: string,
@@ -837,8 +838,9 @@ function importSettings() {
 const {throttledConnectionCheck, throttledRestApiConnectionCheck, connectionInfo, restApiStatus} = useSilverBulletConnection(1000);
 
 const url = computed(()=> {
-    return store.restApiProtocol + '127.0.0.1:' + store.restApiPort;
+    return spaceUrl.value + '/.ping';
 });
+const spaceUrl = computed(() => getSilverBulletSpaceUrl(store.restApiProtocol, store.restApiPort, store.vault));
 
 async function checkApi() {
   throttledConnectionCheck().then();

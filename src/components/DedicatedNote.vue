@@ -89,6 +89,7 @@ import { computed, onMounted, ref, watchEffect } from 'vue';
 import { Note } from '../types.js';
 import { storeInitialized, store } from '../store.js';
 import NotePreview from './NotePreview.vue';
+import {getSilverBulletSpaceUrl} from '../restApi.js';
 
 const { x, y } = useMouse();
 const {hoveredLink} = useHoveredLink();
@@ -96,7 +97,7 @@ const {searchForDedicatedNotes, isRestApiConnected, dedicatedNote, searchResults
 const badgeShowDelay = ref(false);
 
 const dedicatedNoteUrl = computed(() => {
-    return `${store.restApiProtocol}127.0.0.1:${store.restApiPort}/${encodeURI(dedicatedNote.value?.path ?? '')}`;
+    return `${getSilverBulletSpaceUrl(store.restApiProtocol, store.restApiPort, store.vault)}/${encodeURI(dedicatedNote.value?.path ?? '')}`;
 });
 
 const style = ref({
@@ -137,7 +138,7 @@ watchEffect(() => {
 
 const currentPageDedicatedNote = ref<Note|null>(null);
 const currentDedicatedNoteUrl = computed(() => {
-    return `${store.restApiProtocol}127.0.0.1:${store.restApiPort}/${encodeURI(currentPageDedicatedNote.value?.path ?? '')}`;
+    return `${getSilverBulletSpaceUrl(store.restApiProtocol, store.restApiPort, store.vault)}/${encodeURI(currentPageDedicatedNote.value?.path ?? '')}`;
 });
 watchEffect(async () => {
     if(storeInitialized.value && isRestApiConnected.value && store.dedicatedNoteNotifications) {

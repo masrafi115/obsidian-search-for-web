@@ -21,6 +21,7 @@ export function useSearch(isLoadingInitial: boolean = false) {
     const searchSrc = ref<string>('');
     const searchString = ref<string>('');
     const searchResults = ref<NoteMatch[]>([]);
+    const searchError = ref<string>('');
     const initialized = ref<boolean>(false);
     const isLoading = ref<boolean>(isLoadingInitial);
     const searchMode = ref<string>('');
@@ -109,6 +110,7 @@ export function useSearch(isLoadingInitial: boolean = false) {
 
     const fetchNotes = async (query: string) => {
         isLoading.value = true;
+        searchError.value = '';
 
         if (!query || query.length < store.minChars) {
             searchResults.value = [];
@@ -118,7 +120,6 @@ export function useSearch(isLoadingInitial: boolean = false) {
         }
 
         try {
-
             let notes: NoteMatch[] = [];
             if (store.provider === 'silverbullet-rest') {
                 notes = await noteService.fetchLocalRest(query, proxyToPlainObject(config));
@@ -136,6 +137,7 @@ export function useSearch(isLoadingInitial: boolean = false) {
             searchResults.value = notes;
         } catch (error) {
             console.warn(error);
+            searchError.value = error instanceof Error ? error.message : String(error);
 
             badgeService.setBadgeStatus(Status.offline).then();
             badgeService.setBadgeText('off').then();
@@ -161,6 +163,7 @@ export function useSearch(isLoadingInitial: boolean = false) {
         searchString: searchString,
         searchSrc: searchSrc,
         searchResults: searchResults,
+        searchError: searchError,
         paginatedResults: paginatedResults,
         searchMode: searchMode,
         searchInputElement: searchInputElement,

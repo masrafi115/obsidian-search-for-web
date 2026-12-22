@@ -26,7 +26,7 @@
       </button>
 
       <!-- <a href="" class="no-underline focus:outline-hidden text-white text-xs bg-purple-700 focus:ring-4 focus:ring-purple-300 font-medium rounded-lg mb-2 dark:bg-purple-600 dark:hover:bg-purple-700 dark:focus:ring-purple-900"></a> -->
-      <a :href="store.restApiProtocol + '127.0.0.1:' + store.restApiPort + '/_search/' + encodeURIComponent(store.searchString)"
+      <a :href="getSilverBulletSpaceUrl(store.restApiProtocol, store.restApiPort, store.vault) + '/_search/' + encodeURIComponent(store.searchString)"
         title="Open Search in SilverBullet"
         class="p-1.5 mb-2 text-sm font-medium text-gray-900 focus:outline-hidden bg-gray-50 rounded-lg hover:bg-gray-100 hover:text-purple-900 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-500"     >
         <div class="sr-only">
@@ -105,7 +105,10 @@
 
       <div v-if="paginatedResults.length <= 0"  class="min-h-8 p-3 text-xs rounded-md border border-1 border-dashed border-gray-700 dark:border-gray-300  text-gray-700 dark:text-gray-100 mb-2">
 
-        <div v-if="connectionStatus === 'noauth'">
+        <div v-if="searchError" class="break-words">
+          {{ searchError }}
+        </div>
+        <div v-else-if="connectionStatus === 'noauth'">
           🔑 Could reach SilverBullet REST API - the API token is not valid. Update the token in the extension <a class="underline" href="#" @click.prevent="openOptionsPage()">settings</a>.
         </div>
         <div v-else-if="connectionStatus !== 'search'">
@@ -141,6 +144,7 @@ import CalendarIcon from "./icons/CalendarIcon.vue";
 import CalendarPlusIcon from "./icons/CalendarPlusIcon.vue";
 import NotePreview from "./NotePreview.vue";
 import OpenLink from "./icons/OpenLink.vue";
+import {getSilverBulletSpaceUrl} from "../restApi.js";
 import { useHotkeys } from "../hotkeys.js";
 
 const tabService = getTabService();
@@ -176,6 +180,7 @@ const {
   displayNotesNumber,
   totalMatches,
   connectionStatus,
+  searchError,
   isRestApiConnected,
   debouncedFetchNotes,
 } = useSearch();

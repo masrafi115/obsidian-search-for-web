@@ -3,7 +3,7 @@ import type {SearchProvider, State} from "../types.js";
 import {Status} from "../config.js";
 
 class ConnectionService {
-    async  checkApiStatus(url: string, apiKey: string | null, provider: SearchProvider) {
+    async checkApiStatus(url: string, apiKey: string | null, provider: SearchProvider, spaceName: string) {
         const options = {
             method: 'GET',
             headers: {
@@ -17,17 +17,25 @@ class ConnectionService {
 
         try {
             if (provider === 'silverbullet-rest') {
-                const resp = await fetch(url + "/.ping", options);
+                if (!spaceName.trim()) {
+                    return {
+                        status: Status.error,
+                        statusText: 'ERROR: SilverBullet space name is required.',
+                        text: '❗',
+                        provider
+                    };
+                }
+                const resp = await fetch(url + '/' + encodeURIComponent(spaceName.trim()) + "/.ping", options);
                 const data = await resp.text();
                 if (resp.ok && data.trim() === 'OK') {
                     statusText = "✅ Successfully connected to SilverBullet REST API";
                     status = Status.search;
                 } else if (resp.status === 401 || resp.status === 403) {
-                    statusText = '🔑 Could reach SilverBullet - API token is not valid. Please check the SilverBullet API token.';
+                    statusText = `ERROR CODE: ${resp.status} ${resp.statusText}${data ? ` - ${data}` : ''}`;
                     text = '🔑';
                     status = Status.noauth;
                 } else {
-                    statusText = '❗ Could not reach SilverBullet REST API - Make sure SilverBullet is running and check your protocol and port settings.';
+                    statusText = `ERROR CODE: ${resp.status} ${resp.statusText}${data ? ` - ${data}` : ''}`;
                     status = Status.error;
                 }
             } else {
@@ -35,12 +43,12 @@ class ConnectionService {
                 status = Status.error;
                 text = '❓';
             }
-        } catch (e: any) {
+        } catch (e: unknown) {
 
             text = ' ';
             status = Status.offline;
 
-            statusText = '❗ Could not reach SilverBullet REST API - Make sure SilverBullet is running and check your protocol and port settings!';
+            statusText = `ERROR: ${e instanceof Error ? e.message : String(e)}`;
         }
 
         return {

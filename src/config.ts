@@ -38,7 +38,7 @@ export const StatusColorMapping: Record<State, Color> = {
 export const config: ExtensionConfig = {
     version: MIGRATION,
     apiKey: "",
-    vault: "",
+    vault: "notes",
     openSilverBulletUri: "",
     restApiProtocol: "http://",
     restApiPort: 3000,

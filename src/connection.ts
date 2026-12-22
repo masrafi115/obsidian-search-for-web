@@ -18,7 +18,7 @@ export function useSilverBulletConnection(delay: number = 0) {
         const host = '127.0.0.1';
         const url = store.restApiProtocol + host + ':' + store.restApiPort;
 
-        const {status, statusText, text, provider} = await connectionService.checkApiStatus(url, store.apiKey, store.provider);
+        const {status, statusText, text, provider} = await connectionService.checkApiStatus(url, store.apiKey, store.provider, store.vault);
 
         if (status !== connectionStatus.value) {
             badgeService.setBadgeStatus(status).then();
@@ -33,7 +33,7 @@ export function useSilverBulletConnection(delay: number = 0) {
 
     const detectRestApiConnection = async () => {
         const url = store.restApiProtocol + '127.0.0.1:' + store.restApiPort;
-        const {status, statusText} = await connectionService.checkApiStatus(url, store.apiKey, 'silverbullet-rest');
+        const {status, statusText} = await connectionService.checkApiStatus(url, store.apiKey, 'silverbullet-rest', store.vault);
         restApiStatus.value = status ?? Status.unknown;
         connectionInfo.value = statusText;
     }
