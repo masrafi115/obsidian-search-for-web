@@ -57,6 +57,11 @@
     }
   ],
 
+  "{{chrome}}.host_permissions": [
+    "http://127.0.0.1/*",
+    "https://127.0.0.1/*"
+  ],
+
   "{{firefox}}.web_accessible_resources": [
     "style.css",
     "icon/icon16.png", 
@@ -73,5 +78,11 @@
   },
 
   "permissions": ["tabs", "storage"],
+  "{{firefox}}.permissions": [
+    "tabs",
+    "storage",
+    "http://127.0.0.1/*",
+    "https://127.0.0.1/*"
+  ],
   "options_page": "src/options/options.html"
 }
