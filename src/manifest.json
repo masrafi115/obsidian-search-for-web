@@ -42,7 +42,7 @@
 
   "{{firefox}}.browser_specific_settings": {
     "gecko": {
-      "id": "{59dbda35-faa2-4edb-b62a-bc71452a7202}",
+      "id": "{48fefe6a-8219-42b4-9ebf-caac42e88f45}",
       "strict_min_version": "58.0"
     }
   },

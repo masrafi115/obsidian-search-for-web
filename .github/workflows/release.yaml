@@ -7,9 +7,17 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Release tag to build (for example, v2.6.2)
+        description: Release tag to build (for example, v2.6.3)
         required: true
         type: string
+      signing:
+        description: Sign through AMO or publish an unsigned XPI for AMO submission
+        required: true
+        type: choice
+        options:
+          - unsigned
+          - signed
+        default: unsigned
 
 permissions:
   contents: write
@@ -39,6 +47,7 @@ jobs:
         run: npm run check-types && npm run build-firefox
 
       - name: Sign Firefox add-on for direct distribution
+        if: github.event_name != 'workflow_dispatch' || inputs.signing == 'signed'
         env:
           AMO_API_KEY: ${{ secrets.AMO_JWT_ISSUER }}
           AMO_API_SECRET: ${{ secrets.AMO_JWT_SECRET }}
@@ -61,11 +70,23 @@ jobs:
           fi
           mv "${signed_xpi}" "release/vault-lens-firefox-${RELEASE_TAG}.xpi"
 
+      - name: Package unsigned Firefox add-on for AMO submission
+        if: github.event_name == 'workflow_dispatch' && inputs.signing == 'unsigned'
+        run: |
+          mkdir -p release
+          cd dist/firefox
+          zip -qr "../../release/vault-lens-firefox-${RELEASE_TAG}.xpi" .
+
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SIGNING_MODE: ${{ github.event.inputs.signing || 'signed' }}
         run: |
-          args=(--title "Vault Lens ${RELEASE_TAG}" --generate-notes)
+          if [[ "${SIGNING_MODE}" == "unsigned" ]]; then
+            args=(--title "Vault Lens ${RELEASE_TAG} (unsigned)" --notes "Unsigned Firefox package for AMO submission. It requires Mozilla signing before it can be installed in Firefox stable.")
+          else
+            args=(--title "Vault Lens ${RELEASE_TAG}" --generate-notes)
+          fi
           if [[ "${RELEASE_TAG}" == *"-beta"* || "${RELEASE_TAG}" == *"-alpha"* || "${RELEASE_TAG}" == *"-rc"* ]]; then
             args+=(--prerelease)
           fi
