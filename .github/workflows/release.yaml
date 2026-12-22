@@ -77,6 +77,11 @@ jobs:
           cd dist/firefox
           zip -qr "../../release/vault-lens-firefox-${RELEASE_TAG}.xpi" .
 
+      - name: Archive Firefox XPI
+        run: |
+          cd release
+          zip -q "vault-lens-firefox-${RELEASE_TAG}.zip" "vault-lens-firefox-${RELEASE_TAG}.xpi"
+
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -90,7 +95,7 @@ jobs:
           if [[ "${RELEASE_TAG}" == *"-beta"* || "${RELEASE_TAG}" == *"-alpha"* || "${RELEASE_TAG}" == *"-rc"* ]]; then
             args+=(--prerelease)
           fi
-          asset="release/vault-lens-firefox-${RELEASE_TAG}.xpi"
+          asset="release/vault-lens-firefox-${RELEASE_TAG}.zip"
           if gh release view "${RELEASE_TAG}" >/dev/null 2>&1; then
             gh release upload "${RELEASE_TAG}" "${asset}" --clobber
           else
