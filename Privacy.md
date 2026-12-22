@@ -4,13 +4,13 @@ This Data Privacy Statement outlines the handling of user data by the Vault Lens
 
 ## Collection of User Data
 
-The extension does not collect any user data, such as personal information or usage statistics. It does not store any data on the user's device, and all data is handled in memory.
+The extension does not collect user data or usage statistics for the developer. Extension settings, including the optional API key, are saved in Firefox's extension sync storage.
 
-It only sends the search query to a silverbullet service locally running on the users machine to retrieve the search results.
+To provide search and page-match features, it sends search queries and the current page URL to the SilverBullet service configured by the user, which defaults to a service running on the user's own machine. This data is sent to that configured service, not to the extension developer.
 
 ## Use of User Data
 
-The extension does not use any user data for any purpose other than to provide its functionality. No user data except extension settings is stored on the user's device, and all data is handled in memory.
+The extension uses search queries and page URLs only to retrieve relevant notes. It does not transmit this data to the extension developer.
 
 ## Access to Privacy Policy
 

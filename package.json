@@ -1,7 +1,7 @@
 {
   "name": "silverbullet-browser-search",
   "description": "Search your SilverBullet space simultaneously as you type your search in your favorite search engine.",
-  "version": "2.6.3",
+  "version": "2.6.4",
   "type": "module",
   "scripts": {
     "dev": "vite",
