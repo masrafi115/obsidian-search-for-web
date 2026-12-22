@@ -2,7 +2,7 @@
   <div class="w-full">
 
     <div class="flex justify-between" style="font-size: 20px;">
-      <button @click="openOptionsPage" 
+      <button @click="openOptionsPage"
         :title="'Open Settings (' + store.settingsHotKeyConfig + ')'"
         class="p-1.5 mb-2 text-sm font-medium text-gray-900 focus:outline-hidden bg-gray-50 rounded-lg hover:bg-gray-100 hover:text-purple-900 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-500">
         <span class="sr-only">
@@ -13,8 +13,8 @@
         </span>
       </button>
 
-      <button v-if="isRestApiConnected" 
-        @click="openPeriodicNote" 
+      <button v-if="isRestApiConnected"
+        @click="openPeriodicNote"
         :title="'Open Periodic Note ' + store.period + ' (' + store.openPeriodicHotKeyConfig + ')'"
         class="p-1.5 mb-2 text-sm font-medium text-gray-900 focus:outline-hidden bg-gray-50 rounded-lg hover:bg-gray-100 hover:text-purple-900 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-500">
         <span class="sr-only">
@@ -26,18 +26,18 @@
       </button>
 
       <!-- <a href="" class="no-underline focus:outline-hidden text-white text-xs bg-purple-700 focus:ring-4 focus:ring-purple-300 font-medium rounded-lg mb-2 dark:bg-purple-600 dark:hover:bg-purple-700 dark:focus:ring-purple-900"></a> -->
-      <a :href="'obsidian://search?query=' + encodeURIComponent(store.searchString) + '&vault=' + encodeURIComponent(store.vault)"
-        title="Open Search in Obsidian"
+      <a :href="store.restApiProtocol + '127.0.0.1:' + store.restApiPort + '/_search/' + encodeURIComponent(store.searchString)"
+        title="Open Search in SilverBullet"
         class="p-1.5 mb-2 text-sm font-medium text-gray-900 focus:outline-hidden bg-gray-50 rounded-lg hover:bg-gray-100 hover:text-purple-900 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-500"     >
         <div class="sr-only">
-          Open Search in Obsidian
+          Open Search in SilverBullet
         </div>
         <span>
           <OpenLink class="w-6 h-6 text-gray-900 dark:text-gray-400"></OpenLink>
         </span>
       </a>
 
-      <button v-if="isRestApiConnected" @click="appendPeriodicNote" 
+      <button v-if="isRestApiConnected" @click="appendPeriodicNote"
         :title="'Append Periodic Note ' + store.period + ' (' + store.appendPeriodicHotKeyConfig + ')'"
         class="p-1.5 mb-2 text-sm font-medium text-gray-900 focus:outline-hidden bg-gray-50 rounded-lg hover:bg-gray-100 hover:text-purple-900 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-500">
         <span class="sr-only">
@@ -60,8 +60,8 @@
       </button>
     </div>
 
-    <NotePreview ref="notePreviewElem" 
-        url="obsidian://daily"
+    <NotePreview ref="notePreviewElem"
+        url=""
         type="periodic"
         :mode="previewOpenMode"
         :name="dailyNoteNameString + ` (${store.period})`"
@@ -91,7 +91,7 @@
         class="text-xs tracking-tight text-gray-700 dark:text-gray-100 mb-2 break-words">
       {{ paginatedResults.length }} result(s) of {{ totalMatches ?? 0 }} (using {{ searchSrc }})
     </div>
-    <div class="obsidian-search-highlight-area">
+    <div class="silverbullet-search-highlight-area">
       <template v-for="note of paginatedResults" :key="note.score">
         <ResultCard :item="note"
               :showIcon="false"
@@ -106,15 +106,15 @@
       <div v-if="paginatedResults.length <= 0"  class="min-h-8 p-3 text-xs rounded-md border border-1 border-dashed border-gray-700 dark:border-gray-300  text-gray-700 dark:text-gray-100 mb-2">
 
         <div v-if="connectionStatus === 'noauth'">
-          🔑 Could reach Obsidian REST Api - API-Key is not valid. Please check and copy the key from Obsidian REST Api Plugin Settings and paste it in the extension <a class="underline" href="#" @click.prevent="openOptionsPage()">settings</a>.
+          🔑 Could reach SilverBullet REST API - the API token is not valid. Update the token in the extension <a class="underline" href="#" @click.prevent="openOptionsPage()">settings</a>.
         </div>
         <div v-else-if="connectionStatus !== 'search'">
-          ❗ Could not connect to Obsidian. Please make sure <a class="underline" href="obsidian://open">Obsidian</a> is running and check your extension <a class="underline" href="#" @click.prevent="openOptionsPage()">settings</a>.
+          ❗ Could not connect to SilverBullet. Please make sure SilverBullet is running and check your extension <a class="underline" href="#" @click.prevent="openOptionsPage()">settings</a>.
         </div>
 
         <div v-else class="break-words flex flex-col items-center justify-center">
           <Close class="h-12"></Close>
-          No matching results found in your Obsidian vault.
+          No matching results found in your SilverBullet space.
         </div>
 
       </div>

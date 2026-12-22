@@ -34,7 +34,7 @@ async function setupEmbeddedResults() {
             sidebar.style.fontStyle = 'normal';
             sidebar.style.fontFamily = 'Arial, Inter, Helvetica, sans-serif';
             sidebar.style.maxWidth = preferSidebarEmbeddings && sidebarEl ? '400px' : '100%';
-            sidebar.id = 'obsidian-browser-search-embedded-results';
+            sidebar.id = 'silverbullet-browser-search-embedded-results';
             mountEl?.insertBefore(sidebar, mountEl.firstChild);
 
             const themeSetting = await extensionStorage.getItem('theme');
@@ -63,7 +63,7 @@ async function setupEmbeddedResults() {
 
 async function setupSidebar() {
     const {parentElement, isolatedElement} = await createIsolatedElement({
-        name: 'obsidian-browser-search-sidebar',
+        name: 'silverbullet-browser-search-sidebar',
         css: {
             url: browser.runtime.getURL('/style.css'),
         },

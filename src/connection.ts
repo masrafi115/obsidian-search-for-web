@@ -8,14 +8,15 @@ import {useThrottleFn, watchImmediate} from "@vueuse/core";
 const badgeService = getBadgeService();
 const connectionService = getConnectionService();
 const connectionStatus = ref<string>('');
-const connectionInfo = ref<string>('🔄️ Checking your local Obsidian connection');
+const connectionInfo = ref<string>('🔄️ Checking your local SilverBullet connection');
 const restApiStatus = ref<string>('');
 
-export function useObsidianConnection(delay: number = 0) {
+export function useSilverBulletConnection(delay: number = 0) {
 
     const detectConnection = async () => {
-        connectionInfo.value = store.provider === 'omni-search' ? '🔄️ Checking your Obsidian Omnisearch connection' : '🔄️ Checking your Obsidian REST API connection';
-        const url = (store.provider === 'omni-search' ? store.protocol : store.restApiProtocol) + (store.provider === 'omni-search' ? 'localhost' : '127.0.0.1') + ':' + (store.provider === 'omni-search' ? store.port : store.restApiPort);
+        connectionInfo.value = '🔄️ Checking your SilverBullet REST API connection';
+        const host = '127.0.0.1';
+        const url = store.restApiProtocol + host + ':' + store.restApiPort;
 
         const {status, statusText, text, provider} = await connectionService.checkApiStatus(url, store.apiKey, store.provider);
 
@@ -32,7 +33,7 @@ export function useObsidianConnection(delay: number = 0) {
 
     const detectRestApiConnection = async () => {
         const url = store.restApiProtocol + '127.0.0.1:' + store.restApiPort;
-        const {status, statusText} = await connectionService.checkApiStatus(url, store.apiKey, 'local-rest');
+        const {status, statusText} = await connectionService.checkApiStatus(url, store.apiKey, 'silverbullet-rest');
         restApiStatus.value = status ?? Status.unknown;
         connectionInfo.value = statusText;
     }

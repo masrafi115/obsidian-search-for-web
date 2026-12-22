@@ -5,7 +5,7 @@
     <div style="margin-bottom: 1em;">
       <span class="Ee2e63EzQ9F3xq9wsGDY" style="font-size: 1.2em">
           <Logo></Logo>
-          &nbsp;Obsidian results
+          &nbsp;SilverBullet results
       </span>
       <span style="font-size: 0.8em;">
           (<a title="Settings" href="#" @click.prevent="openOptionsPage()">settings</a>)
@@ -19,7 +19,7 @@
           <div>
             <span>
                 <Logo></Logo>
-                Obsidian
+                SilverBullet
             </span>
             &nbsp;
             <span>›  {{ item.filename }}</span>
@@ -55,7 +55,7 @@
     </div>
 
     <button v-if="totalMatches > paginatedResults.length" style="margin-bottom: 1em;" @click="showMore()">
-      Show more Obsidian results
+      Show more SilverBullet results
     </button>
   </div>
 

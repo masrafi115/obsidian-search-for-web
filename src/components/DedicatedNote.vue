@@ -6,8 +6,8 @@
             class="flex items-center p-1 border border-gray-200 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-900 text-black dark:text-white">
 
             <!-- @vue-ignore -->
-            <div v-if="dedicatedNote?.frontmatter?.['web-badge-icon'] || dedicatedNote?.frontmatter?.['web-badge-color']" 
-                class="flex items-center justify-center rounded-md p-1 leading-none" 
+            <div v-if="dedicatedNote?.frontmatter?.['web-badge-icon'] || dedicatedNote?.frontmatter?.['web-badge-color']"
+                class="flex items-center justify-center rounded-md p-1 leading-none"
                 :class="{'ml-1': !dedicatedNote?.frontmatter?.['web-badge-icon']}"
                 :style="{backgroundColor: isValidHexColor(dedicatedNote?.frontmatter?.['web-badge-color'] ?? '') ? toHexColor(dedicatedNote?.frontmatter?.['web-badge-color']) : '#ffffff00'}">
                 <div class="text-xs">
@@ -28,7 +28,7 @@
                         {{ dedicatedNote?.frontmatter?.['web-badge-message'] ?? '' }}
                     </span>
                 </div>
-                <div v-if="store.linkHoverNoteMentions && searchResults.length > 0" 
+                <div v-if="store.linkHoverNoteMentions && searchResults.length > 0"
                     :class="{'ml-2': dedicatedNote}"
                     class="text-2xs text-gray-500 dark:text-gray-400">
                 {{ !dedicatedNote ? 'Mentions' : '' }} ({{ searchResults.length }})
@@ -36,9 +36,9 @@
             </div>
         </a>
     </div>
-    
-    <Toast 
-        :text="currentPageDedicatedNote?.path" 
+
+    <Toast
+        :text="currentPageDedicatedNote?.path"
         status="success"
         additionalClasses="shake"
         :timeout="60000">
@@ -53,7 +53,7 @@
         </template>
         <template v-slot:heading>
             <div class="mr-2">
-                <a :href="currentDedicatedNoteUrl" 
+                <a :href="currentDedicatedNoteUrl"
                     @click="openNotePreview"
                     class="underline font-normal">
                     {{currentPageDedicatedNote?.path}}
@@ -68,8 +68,8 @@
         </template>
     </Toast>
 
-    <NotePreview 
-        ref="notePreview" 
+    <NotePreview
+        ref="notePreview"
         :url="dedicatedNoteUrl"
         type="vault"
         mode="preview"
@@ -96,7 +96,7 @@ const {searchForDedicatedNotes, isRestApiConnected, dedicatedNote, searchResults
 const badgeShowDelay = ref(false);
 
 const dedicatedNoteUrl = computed(() => {
-    return `obsidian://open?vault=${store.vault ?? ''}&file=${dedicatedNote.value?.path ?? ''}`;
+    return `${store.restApiProtocol}127.0.0.1:${store.restApiPort}/${encodeURI(dedicatedNote.value?.path ?? '')}`;
 });
 
 const style = ref({
@@ -137,7 +137,7 @@ watchEffect(() => {
 
 const currentPageDedicatedNote = ref<Note|null>(null);
 const currentDedicatedNoteUrl = computed(() => {
-    return `obsidian://open?vault=${store.vault ?? ''}&file=${currentPageDedicatedNote.value?.path ?? ''}`;
+    return `${store.restApiProtocol}127.0.0.1:${store.restApiPort}/${encodeURI(currentPageDedicatedNote.value?.path ?? '')}`;
 });
 watchEffect(async () => {
     if(storeInitialized.value && isRestApiConnected.value && store.dedicatedNoteNotifications) {

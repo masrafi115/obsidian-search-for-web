@@ -5,7 +5,7 @@ import {ref, computed} from 'vue';
 import {useDebounceFn, watchImmediate} from "@vueuse/core";
 import {getNoteService} from "./background-services/NoteService.js";
 import {getBadgeService} from "./background-services/BadgeService.js";
-import {useObsidianConnection} from "./connection";
+import {useSilverBulletConnection} from "./connection";
 import { proxyToPlainObject } from "./firefox-util.js";
 
 const noteService = getNoteService();
@@ -14,7 +14,7 @@ const badgeService = getBadgeService();
 export function useSearch(isLoadingInitial: boolean = false) {
     const config = store;
 
-    const {connectionStatus, connectionInfo, restApiStatus, isConnected, isRestApiConnected} = useObsidianConnection();
+    const {connectionStatus, connectionInfo, restApiStatus, isConnected, isRestApiConnected} = useSilverBulletConnection();
 
     const searchUrls = computed(() => config.searchUrls.split(',').map((url: string) => url.trim()).filter((url: string) => url.length > 0));
 
@@ -35,7 +35,7 @@ export function useSearch(isLoadingInitial: boolean = false) {
         const currentUrl = window.location.href;
         if (
             pageOptions.some(page => page.regex?.test(currentUrl)) ||
-            searchUrls.value.some((url: string) => currentUrl.includes(url)) || 
+            searchUrls.value.some((url: string) => currentUrl.includes(url)) ||
             searchUrls.value.some(url => (new RegExp(url)).test(currentUrl))
         ) {
             searchMode.value = SearchModes.search;
@@ -83,7 +83,7 @@ export function useSearch(isLoadingInitial: boolean = false) {
         searchString.value = window.location.href;
         await fetchNotes(searchString.value);
 
-        const clearSearchStringRegex = /[\|•‣⁃○—-:]|(::)/g;
+        const clearSearchStringRegex = /[|•‣⁃○—:-]|(::)/g;
 
         if (store.useUrlMatchFallback && searchResults.value.length === 0) {
             searchSrc.value = 'document title';
@@ -120,10 +120,8 @@ export function useSearch(isLoadingInitial: boolean = false) {
         try {
 
             let notes: NoteMatch[] = [];
-            if (store.provider === 'local-rest') {
+            if (store.provider === 'silverbullet-rest') {
                 notes = await noteService.fetchLocalRest(query, proxyToPlainObject(config));
-            } else if (store.provider === 'omni-search') {
-                notes = await noteService.fetchOmniSearch(query, proxyToPlainObject(config));
             }
 
             if (store.excludes && store.excludes.split(',')[0] != '') {

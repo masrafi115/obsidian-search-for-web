@@ -7,7 +7,7 @@ class ConnectionService {
         const options = {
             method: 'GET',
             headers: {
-                Authorization: "Bearer " + apiKey
+                ...(apiKey ? {Authorization: "Bearer " + apiKey} : {})
             },
         };
 
@@ -16,25 +16,19 @@ class ConnectionService {
         let text = ' ';
 
         try {
-            if (provider === 'omni-search') {
-                const resp = await fetch(url + "/search");
-                if (resp.ok) {
-                    statusText = "✅ Successfully connected to Obsidian OmniSearch";
+            if (provider === 'silverbullet-rest') {
+                const resp = await fetch(url + "/.ping", options);
+                const data = await resp.text();
+                if (resp.ok && data.trim() === 'OK') {
+                    statusText = "✅ Successfully connected to SilverBullet REST API";
                     status = Status.search;
-                } else {
-                    statusText = '❗ Could not reach Obsidian OmniSearch - Make sure Obsidian and OmniSearch HTTP Server are running and check your protocol / port settings!';
-                    status = Status.error
-                }
-            } else if (provider === 'local-rest') {
-                const resp = await fetch(url + "/", options);
-                const data = await resp.json();
-                if (resp.ok && data.status == 'OK' && data.authenticated) {
-                    statusText = "✅ Successfully connected to Obsidian Local REST API";
-                    status = Status.search;
-                } else {
-                    statusText = '🔑 Could reach Obsidian Local REST Api - API-Key is not valid. Please check and copy the key from Local REST Api plugin settings';
+                } else if (resp.status === 401 || resp.status === 403) {
+                    statusText = '🔑 Could reach SilverBullet - API token is not valid. Please check the SilverBullet API token.';
                     text = '🔑';
                     status = Status.noauth;
+                } else {
+                    statusText = '❗ Could not reach SilverBullet REST API - Make sure SilverBullet is running and check your protocol and port settings.';
+                    status = Status.error;
                 }
             } else {
                 statusText = '💡 Select a Search Provider';
@@ -46,15 +40,7 @@ class ConnectionService {
             text = ' ';
             status = Status.offline;
 
-            if (provider === 'omni-search') {
-                statusText = '❗ Could not reach Obsidian OmniSearch - Make sure Obsidian and Omnisearch HTTP Server are running and check your protocol / port settings!';
-            } else if (provider === 'local-rest') {
-                statusText = '❗ Could not reach Obsidian REST API - Make sure Obsidian and Local REST API are running and check your protocol / port settings!';
-            } else {
-                statusText = '💡 Select a Search Provider';
-                status = Status.error;
-                text = '❓';
-            }
+            statusText = '❗ Could not reach SilverBullet REST API - Make sure SilverBullet is running and check your protocol and port settings!';
         }
 
         return {

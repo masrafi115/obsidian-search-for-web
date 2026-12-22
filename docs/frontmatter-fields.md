@@ -4,7 +4,7 @@ editLink: true
 
 # Special Frontmatter Fields
 
-> This feature is heavily inspired by [Obsidian Web](https://github.com/coddingtonbear/obsidian-web) (a lot of kudos!) and aims for compatibility while adding a few nice add-ons
+> This feature is heavily inspired by [SilverBullet Web](https://github.com/coddingtonbear/silverbullet-web) (a lot of kudos!) and aims for compatibility while adding a few nice add-ons
 
 Vault Lens treats a few frontmatter fields in a special way. You can find here what each of these fields are used for.
 

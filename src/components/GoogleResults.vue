@@ -6,7 +6,7 @@
       <span style="font-size: 18px; display: flex; align-items: baseline;">
           <Logo></Logo>
           <span style="font-size: 18px; display: inline;">
-            &nbspObsidian search results&nbsp
+            &nbspSilverBullet search results&nbsp
           </span>
         <span style="font-size: 12px">
           (<a @click.prevent="openOptionsPage()" class="feedback-link-btn" title="Settings" href="#">settings</a>)
@@ -14,7 +14,7 @@
       </span>
     </div>
 
-    <div v-for="(item, index) of paginatedResults" class="MjjYud" data-obsidian-result>
+    <div v-for="(item, index) of paginatedResults" class="MjjYud" data-silverbullet-result>
       <div class="g Ww4FFb vt6azd tF2Cxc asEBEc relative" style="width: 100%">
         <div class="N54PNb BToiNc cvP2Ce">
           <div class="kb0PBd cvP2Ce jGGQ5e">
@@ -67,7 +67,7 @@
     </div>
 
     <button v-if="totalMatches > paginatedResults.length" style="margin-bottom: 1em;" @click="showMore()">
-      Show more Obsidian results
+      Show more SilverBullet results
     </button>
   </div>
 </template>

@@ -15,20 +15,20 @@ lastUpdated: true
 
 ## Connection Indicator <Badge type="tip" text="^1.0.0" />
 
-When the extension could establish a successful connection with your Obsidian search provider the extension icon will have a green or no indicator attached (see indicator on successful connection below).
+When the extension could establish a successful connection with your SilverBullet search provider the extension icon will have a green or no indicator attached (see indicator on successful connection below).
 
 ![](./img/connection-indicator.png)
 
 
-If the extension could not reach Obsidian then there will be a gray indicator visible next to the extension icon (see indicators on disconnection or error below).
+If the extension could not reach SilverBullet then there will be a gray indicator visible next to the extension icon (see indicators on disconnection or error below).
 
 ![](./img/no-connection-indicator.png)
 
-To get more information about why the extension could not reach Obsidian open the sidebar or the extension settings (see sidebar when disconnected below).
+To get more information about why the extension could not reach SilverBullet open the sidebar or the extension settings (see sidebar when disconnected below).
 
 ![](./img/no-connection-indicator-instructions.png)
 
-In case of connection issues refer to the [FAQ](./faq.md#how-can-i-troubleshoot-connection-problems-between-obsidian-browser-search-and-obsidian-local-rest-api) or read up on [configuring the extension](./getting-started.md).
+In case of connection issues refer to the [FAQ](./faq.md#how-can-i-troubleshoot-connection-problems-between-silverbullet-browser-search-and-silverbullet-local-rest-api) or read up on [configuring the extension](./getting-started.md).
 
 ## 📑 Sidebar <Badge type="tip" text="^1.0.0" />
 
@@ -50,7 +50,7 @@ You can keep the sidebar permanently opened by "pinning" it. You can toggle the 
 
 ## ⚡ Instant Live Search  <Badge type="tip" text="^1.0.0" />
 
-The core feature of this extension is the live search. As you type your search in a search engine the extension will fetch the search results from your Obsidian Vault and display them in the sidebar. The search results are updated as you type and you can scroll through them to find the note you are looking for.
+The core feature of this extension is the live search. As you type your search in a search engine the extension will fetch the search results from your SilverBullet Vault and display them in the sidebar. The search results are updated as you type and you can scroll through them to find the note you are looking for.
 
 ![Screenshot live search](./img/live-search.png)
 
@@ -74,7 +74,7 @@ If the search engine you are using is not on that list you may still be able to 
 
 ## 💡 Note Recall / URL Matching  <Badge type="tip" text="^1.0.0" />
 
-If you are currently on a page and you have saved its URL somewhere in your Obsidian Vault, the extension will automatically show you all notes that mention that URL in the sidebar. This feature is particularly helpful for locating notes tied to specific websites. Or if you want to see if you have already taken notes on a page you are currently reading. The URL matching is only triggered if the current page does NOT match a configured [**live search domain**](#⚡-instant-live-search).
+If you are currently on a page and you have saved its URL somewhere in your SilverBullet Vault, the extension will automatically show you all notes that mention that URL in the sidebar. This feature is particularly helpful for locating notes tied to specific websites. Or if you want to see if you have already taken notes on a page you are currently reading. The URL matching is only triggered if the current page does NOT match a configured [**live search domain**](#⚡-instant-live-search).
 
 ![Screenshot url matching](./img/url-matching.png)
 
@@ -110,14 +110,14 @@ Evaluated and not supported are:
 
 ## 👀 Quick Note Preview <Badge type="tip" text="^2.1.0" /> <Badge type="warn" text="* Local REST API required" />
 
-Upon clicking a search result the note will be opened in the preview panel. This way you can view your notes and open them directly in your browser without switching context. If you don't have Local REST API the links will directly open the notes in Obsidian.
+Upon clicking a search result the note will be opened in the preview panel. This way you can view your notes and open them directly in your browser without switching context. If you don't have Local REST API the links will directly open the notes in SilverBullet.
 
 ![Screenshot note preview](./img/preview.png)
 
 ## ✒️ Note Editing <Badge type="tip" text="^2.1.0" /> <Badge type="warn" text="* Local REST API required" />
 
 > [!danger] ⚠️ Warning
-> Saving the note content using the "Edit" mode overwrites the whole file content in Obsidian. This could potentially lead to loss of data. Always make sure to backup your vault! Better be safe than sorry - you are responsbile for your own notes.
+> Saving the note content using the "Edit" mode overwrites the whole file content in SilverBullet. This could potentially lead to loss of data. Always make sure to backup your vault! Better be safe than sorry - you are responsbile for your own notes.
 
 Opened notes can be edited by clicking the "Edit" button in the preview panel. A [codemirror](https://codemirror.net/) view of your note will be loaded in which you can conviniently change the content of your note. The edited content will be saved automatically if the panel is closed with the "X"-close button or when the mode is changed to "Preview" or "Append". Additonally a "Save" button will be visible if the edited content differs from the current note content.
 
@@ -155,12 +155,12 @@ The periodic notes can also be opened by using the dedicated hotkeys.
 
 ### Choose time periods <Badge type="tip" text="^2.3.4" /> <Badge type="warn" text="* Local REST API and Periodic Notes required" />
 
-If you want to open up a note of a different time period you need to install the [Periodic Notes Plugin](obsidian://show-plugin?id=periodic-notes) and enable the respective periods in the plugin settings. Then choose one of the options ("daily", "weekly", "monthly", "quaterly" or "yearly") in the extension settings.
+If you want to open up a note of a different time period you need to install the [Periodic Notes Plugin](silverbullet://show-plugin?id=periodic-notes) and enable the respective periods in the plugin settings. Then choose one of the options ("daily", "weekly", "monthly", "quaterly" or "yearly") in the extension settings.
 
 
 ## 🗒️ Page Notes <Badge type="tip" text="^2.2.0" /> <Badge type="warn" text="* Local REST API required" />
 
-> This feature is heavily inspired by [Obsidian Web](https://github.com/coddingtonbear/obsidian-web) (a lot of kudos!) and aims for compatibility while adding a few nice add-ons.
+> This feature is heavily inspired by [SilverBullet Web](https://github.com/coddingtonbear/silverbullet-web) (a lot of kudos!) and aims for compatibility while adding a few nice add-ons.
 
 For many features of Vault Lens, it can be helpful to associate a particular URL or set of URLs with a note. To establish this connection, you can use the ``url`` or ``url-aliases`` frontmatter fields as described below. Once you have done so and you navigate to a URL you have created notes for, Vault Lens will suggest the linked note to you and, if enabled, show you a notification message (see image below). Clicking the message opens up the related note in the [preview panel](#👀-quick-note-preview).
 
@@ -189,7 +189,7 @@ Like ``url`` above, this supports using the ``*`` character for matching multipl
 
 ## 🔗 Link Hover Messages <Badge type="tip" text="^2.2.0" /> <Badge type="warn" text="* Local REST API required" />
 
-> This feature is heavily inspired by [Obsidian Web](https://github.com/coddingtonbear/obsidian-web) (a lot of kudos!) and aims for compatibility while adding a few nice add-ons.
+> This feature is heavily inspired by [SilverBullet Web](https://github.com/coddingtonbear/silverbullet-web) (a lot of kudos!) and aims for compatibility while adding a few nice add-ons.
 
 You can configure Vault Lens to notify you when the link you are hovering over has a dedicated note (see Page Notes above) or has been mentioned on a note. Once enabled and you hover over such a link, a message will be displayed next to your mouse cursor (see image below). Clicking the message opens the note in the [preview panel](#👀-quick-note-preview) if available.
 
@@ -218,22 +218,22 @@ The hotkeys can be configured in the extension settings.
 
 ## ⭐ Choose Search Provider <Badge type="tip" text="^1.4.0" />
 
-To fetch search results from your Obsidian Vault you can choose between the Obsidian Local REST API Plugin or the Omni Search Plugin. The extensions requires one of these plugins to be installed and enabled in your Obsidian Vault.
+To fetch search results from your SilverBullet Vault you can choose between the SilverBullet Local REST API Plugin or the Omni Search Plugin. The extensions requires one of these plugins to be installed and enabled in your SilverBullet Vault.
 
 If you use the Omni Search Plugin make sure to enable the HTTP Server API in the settings of the plugin.
 
-In case you are using the Obsidian Local REST API Plugin you need to copy the API-Key from the obsidian plugin the settings and enter it in the extension options.
+In case you are using the SilverBullet Local REST API Plugin you need to copy the API-Key from the silverbullet plugin the settings and enter it in the extension options.
 
-In case of troubles with the connection refer to the [FAQ](./faq.md#how-can-i-troubleshoot-connection-problems-between-obsidian-browser-search-and-obsidian-local-rest-api) or read up on [configuring the extension](./getting-started.md).
+In case of troubles with the connection refer to the [FAQ](./faq.md#how-can-i-troubleshoot-connection-problems-between-silverbullet-browser-search-and-silverbullet-local-rest-api) or read up on [configuring the extension](./getting-started.md).
 
 > [!info]
-> If you want to use the **Note Preview**, **Editing**, **Daily Note Quick Access** and **Page Notes** features the [Obsidian Local REST Api](obsidian://show-plugin?id=obsidian-local-rest-api) is **required**.
+> If you want to use the **Note Preview**, **Editing**, **Daily Note Quick Access** and **Page Notes** features the [SilverBullet Local REST Api](silverbullet://show-plugin?id=silverbullet-local-rest-api) is **required**.
 > You can also use both plugins simultaneously. The extension allows you to use Omnisearch for search results and REST Api for the note preview at the same time. *Best of both worlds 🤩*
 
 > [!tip]
-> If you work with non-Latin scripts such as Chinese or Japanese, consider using the Obsidian Local REST API Plugin for better search results.
+> If you work with non-Latin scripts such as Chinese or Japanese, consider using the SilverBullet Local REST API Plugin for better search results.
 
 ---
 
 > [!important] Disclaimer
-> This is an unofficial browser extension for Obsidian. The project is not sponsored, endorsed or affiliated with Dynalist Inc, the makers of [Obsidian.md](https://obsidian.md). The obsidian logo is property of https://obsidian.md.
+> This is an unofficial browser extension for SilverBullet. The project is not sponsored, endorsed or affiliated with Dynalist Inc, the makers of [SilverBullet.md](https://silverbullet.md). The silverbullet logo is property of https://silverbullet.md.

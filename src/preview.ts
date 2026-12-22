@@ -1,7 +1,7 @@
 import {store} from "./store.js";
 import {ref} from 'vue';
 import {getNoteService} from "./background-services/NoteService.js";
-import {useObsidianConnection} from "./connection";
+import {useSilverBulletConnection} from "./connection";
 import { Period } from "./types.js";
 import { proxyToPlainObject } from "./firefox-util.js";
 
@@ -9,7 +9,7 @@ const noteService = getNoteService();
 
 export function usePreview() {
 
-    const {restApiStatus} = useObsidianConnection();
+    const {restApiStatus} = useSilverBulletConnection();
 
     const config = store;
 
