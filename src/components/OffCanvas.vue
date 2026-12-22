@@ -1,5 +1,5 @@
 <template>
-  <button ref="toggleButton" id="obsidian-search-for-web-offcanvas-toggle"
+  <button ref="toggleButton" id="silverbullet-search-for-web-offcanvas-toggle"
           v-if="showToggle"
           :style="style"
           class="popup-button fixed rounded-full p-2 mr-2 text-sm font-medium text-gray-900 focus:outline-none bg-gray-50 border border-gray-200 hover:bg-gray-100 hover:text-purple-900 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700"
@@ -9,7 +9,7 @@
 <!--      <ExtensionIcon></ExtensionIcon>-->
     </span>
     <span class="sr-only">
-      Show Obsidian Search Sidebar
+      Show SilverBullet Search Sidebar
     </span>
     <div v-if="searchResults?.length > 0" class="absolute inline-flex items-center justify-center px-1 h-6 text-xs font-bold text-black bg-success border-2 border-white rounded-md -bottom-2 -end-2 dark:border-gray-900">
       {{ searchResults?.length ?? 0 }}
@@ -19,7 +19,7 @@
     </div>
   </button>
   <div ref="offCanvas"
-       id="obsidian-search-for-web-offcanvas-results overflow-hidden"
+       id="silverbullet-search-for-web-offcanvas-results overflow-hidden"
        :class="(showPopup ? ' translate-x-0 ' : ' translate-x-full ')"
        class="max-h-screen w-[20em] md:w-[22em] lg:w-[24em] xl:w-[26em] popup-container shadow-sm dark:shadow-none border border-1 border-solid border-gray-200 dark:border-0 fixed duration-300 ease-in-out right-0 top-0 bg-gray-50 dark:bg-gray-800 p-2 rounded-l-[.375em] overflow-auto">
       <div v-if="isOnDelay && !store.show" class="animate-progress absolute top-0 right-0 w-full h-[3px] bg-gray-200 dark:bg-gray-600"></div>
@@ -37,13 +37,13 @@ import {computed, onMounted, ref, watch, watchEffect} from 'vue'
 import {store} from '../store.js';
 import {Note, NoteMatch} from "../types.js";
 import {useElementHover, useDraggable, useWindowSize, useElementSize} from '@vueuse/core';
-import {useObsidianConnection} from "../connection.js";
+import {useSilverBulletConnection} from "../connection.js";
 import DedicatedNote from './DedicatedNote.vue';
 
 const searchResults = ref<NoteMatch[]>([]);
 const toggleButton = ref<HTMLElement | null>(null);
 const offCanvas = ref<HTMLElement | null>(null);
-const { connectionStatus } = useObsidianConnection();
+const { connectionStatus } = useSilverBulletConnection();
 
 const body = useElementSize(document.body);
 
@@ -52,7 +52,7 @@ const {width, height} = useWindowSize({
   type: 'inner',
 });
 
-const initialPosition = JSON.parse(localStorage.getItem('obsidian-browser-search-position') ?? '{}');
+const initialPosition = JSON.parse(localStorage.getItem('silverbullet-browser-search-position') ?? '{}');
 
 const getRightSpacing = () => document.body.scrollHeight > document.body.clientHeight ? 65 : 50;
 
@@ -76,7 +76,7 @@ watch(body.height, () => {
   y.value = (height.value / 2) - 20;
 });
 watchEffect(() => {
-  localStorage.setItem('obsidian-browser-search-position', JSON.stringify({
+  localStorage.setItem('silverbullet-browser-search-position', JSON.stringify({
     x: Math.round(x.value),
     y: Math.round(y.value),
   }));

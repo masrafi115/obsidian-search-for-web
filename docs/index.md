@@ -2,15 +2,15 @@
 # https://vitepress.dev/reference/default-theme-home-page
 layout: home
 
-title: Connect Obsidian with your Browser
-description: Search your Obsidian vault simultaneously as you type your search in your favorite search engine. Show relevant Obsidian notes alongside web search results.
+title: Connect SilverBullet with your Browser
+description: Search your SilverBullet vault simultaneously as you type your search in your favorite search engine. Show relevant SilverBullet notes alongside web search results.
 
 hero:
   name: "Vault Lens"
-  # text: "Connect your Obsidian Notes to the Browser"
-  text: "Connect Obsidian with your Browser"
+  # text: "Connect your SilverBullet Notes to the Browser"
+  text: "Connect SilverBullet with your Browser"
 #  text: "Your Webclipper Companion"
-  tagline: Search your Obsidian vault simultaneously as you type your search in your favorite search engine.
+  tagline: Search your SilverBullet vault simultaneously as you type your search in your favorite search engine.
   actions:
     - theme: brand
       text: Install now
@@ -37,10 +37,10 @@ features:
     details: Seamlessly matches the theme of the page you are browsing for a distraction-free experience.
   - title: Choose Search Provider
     icon: ⭐
-    details: Choose how you search — integrates with Omnisearch and Obsidian REST API plugin.
+    details: Choose how you search — integrates with Omnisearch and SilverBullet REST API plugin.
   - title: Embedded Search Results
     icon: 🖥️
-    details: See relevant Obsidian notes directly within your e.g. Google / Bing / ... searches.
+    details: See relevant SilverBullet notes directly within your e.g. Google / Bing / ... searches.
   - title: Quick Note Previews
     icon: 👀
     details: Preview your notes and open them directly in your browser without switching context.
@@ -53,7 +53,7 @@ features:
 ---
 
 > [!important] Disclaimer
-> This is an unofficial browser extension for Obsidian. The project is not sponsored, endorsed or affiliated with Dynalist Inc, the makers of [Obsidian.md](https://obsidian.md). The obsidian logo is property of https://obsidian.md.
+> This is an unofficial browser extension for SilverBullet. The project is not sponsored, endorsed or affiliated with Dynalist Inc, the makers of [SilverBullet.md](https://silverbullet.md). The silverbullet logo is property of https://silverbullet.md.
 
 ## Supported Browsers
 

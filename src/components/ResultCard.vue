@@ -22,13 +22,13 @@
 
     </a>
     <div class="text-xs font-normal text-gray-600 dark:text-gray-400">
-      <p class="mt-1 break-words obsidian-search-highlight-area" v-html="highlight(item.excerpt ?? '', searchString)">
+      <p class="mt-1 break-words silverbullet-search-highlight-area" v-html="highlight(item.excerpt ?? '', searchString)">
       </p>
     </div>
 
     <a v-if="canPreview"
        class="open-link absolute top-2 right-2 text-gray-700 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700"
-       title="Open Note in Obsidian"
+       title="Open Note in SilverBullet"
        :href="item.url">
       <OpenLink class="w-4 h-4"></OpenLink>
     </a>
@@ -83,7 +83,7 @@ function openNotePreview(event: Event) {
 
 <style>
 
-.obsidian-search-highlight-area {
+.silverbullet-search-highlight-area {
   .bg-yellow {
     background-color: rgba(240, 210, 110, 0.9);
   }

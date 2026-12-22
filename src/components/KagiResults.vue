@@ -3,15 +3,15 @@
   <!--LoadingSpinner class="scale-50" v-if="connectionStatus === 'search' && isLoading && paginatedResults?.length === 0"></LoadingSpinner-->
 
     <template v-if="paginatedResults?.length !== 0">
-            
+
         <div style="margin-bottom: 1em;">
-            <span style="font-size: 1.2em"><Logo></Logo>&nbsp;Obsidian results</span>
+            <span style="font-size: 1.2em"><Logo></Logo>&nbsp;SilverBullet results</span>
             <span style="font-size: 0.8em;">
             (<a  @click.prevent="openOptionsPage()" title="Settings" href="#">settings</a>)
             </span>
-        </div> 
-            
-        <div v-for="(item, index) of paginatedResults" class="_0_SRI search-result relative" data-highlight="" data-obsidian-result>
+        </div>
+
+        <div v-for="(item, index) of paginatedResults" class="_0_SRI search-result relative" data-highlight="" data-silverbullet-result>
             <div class="_0_TITLE __sri-title">
                 <h3 class="__sri-title-box">
                     <a class="__sri_title_link _0_sri_title_link _0_URL"
@@ -27,7 +27,7 @@
             <div class="__sri-url-box">
                 <a class="_0_URL __sri-url" :href="item.url" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
                     <div class="__sri_url_path_box">
-                        <span class="host"> <Logo></Logo> Obsidian</span>&nbsp;<span class="path">› {{item.filename ? item.filename : '/'}}</span>
+                        <span class="host"> <Logo></Logo> SilverBullet</span>&nbsp;<span class="path">› {{item.filename ? item.filename : '/'}}</span>
                     </div>
                 </a>
             </div>
@@ -48,9 +48,9 @@
         </div>
 
         <button v-if="totalMatches > paginatedResults.length" style="margin-bottom: 1em;" @click="showMore()">
-            Show more Obsidian results
+            Show more SilverBullet results
         </button>
-                        
+
     </template>
 
 </template>

@@ -8,25 +8,25 @@ editLink: true
 # FAQ and Troubleshooting
 
 > [!warning] Work in Progress 🏗️
-> This page is a work in progress. If you don't find an answer to your questions here or in the [guide](./feature-guide.md), feel free to [reach out](https://jakobosterberger.com/contact) or to open up an [issue on github](https://github.com/jk-oster/obsidian-search-for-web/issues) (preferably create a bug-report.json in the extension settings and include it in the issue for easier debugging and context)!
+> This page is a work in progress. If you don't find an answer to your questions here or in the [guide](./feature-guide.md), feel free to [reach out](https://jakobosterberger.com/contact) or to open up an [issue on github](https://github.com/jk-oster/silverbullet-search-for-web/issues) (preferably create a bug-report.json in the extension settings and include it in the issue for easier debugging and context)!
 
 > Thanks [@coddingtonbear](https://github.com/coddingtonbear) for inspiration and writing awesome guides on how to tackle certain issues especially regarding the Local REST API plugin.
 
 [[toc]]
 
-## How can I troubleshoot connection problems between Vault Lens and Obsidian Local REST API?
+## How can I troubleshoot connection problems between Vault Lens and SilverBullet Local REST API?
 
-In general, connection between Vault Lens and the Obsidian Local REST API are quite simple to set up. Usually it is just a matter of entering the API Key in the correct field, but sometimes things don't go smoothly.
+In general, connection between Vault Lens and the SilverBullet Local REST API are quite simple to set up. Usually it is just a matter of entering the API Key in the correct field, but sometimes things don't go smoothly.
 
-See [this discussion](https://github.com/coddingtonbear/obsidian-web/discussions/174#discussioncomment-8740665) by [@coddingtonbear](https://github.com/coddingtonbear) for steps you can take to troubleshoot connection errors.
+See [this discussion](https://github.com/coddingtonbear/silverbullet-web/discussions/174#discussioncomment-8740665) by [@coddingtonbear](https://github.com/coddingtonbear) for steps you can take to troubleshoot connection errors.
 
-## How do I get my browser trust my Obsidian Local REST API certificate?
+## How do I get my browser trust my SilverBullet Local REST API certificate?
 
-[@coddingtonbear](https://github.com/coddingtonbear) has written an [extensive guide](https://github.com/coddingtonbear/obsidian-web/wiki/How-do-I-get-my-browser-trust-my-Obsidian-Local-REST-API-certificate%3F) about this issue. Look it up to find out how to get it to work.
+[@coddingtonbear](https://github.com/coddingtonbear) has written an [extensive guide](https://github.com/coddingtonbear/silverbullet-web/wiki/How-do-I-get-my-browser-trust-my-SilverBullet-Local-REST-API-certificate%3F) about this issue. Look it up to find out how to get it to work.
 
 ## How do I ask Chrome to update extensions immediately?
 
-Chrome will automatically update extensions as updates are approved via the Chrome Web Store review process, but that takes time. If you know the version shown on the Chrome Web store (see [here](https://chromewebstore.google.com/detail/obsidian-browser-search/ikdemlfoilfdmcdiegelchlhfnkpmaee)) is newer than the version you currently have installed, you can easily tell your browser to download updates immediately.
+Chrome will automatically update extensions as updates are approved via the Chrome Web Store review process, but that takes time. If you know the version shown on the Chrome Web store (see [here](https://chromewebstore.google.com/detail/silverbullet-browser-search/ikdemlfoilfdmcdiegelchlhfnkpmaee)) is newer than the version you currently have installed, you can easily tell your browser to download updates immediately.
 
 To do that:
 
@@ -39,10 +39,10 @@ Done!
 
 ## How do I test the latest extension version from Github?
 
-The latest development [releases are available on Github](https://github.com/jk-oster/obsidian-search-for-web/releases). You can try them out already before they will be published in the Chrome Web Store and use new Features earlier.
+The latest development [releases are available on Github](https://github.com/jk-oster/silverbullet-search-for-web/releases). You can try them out already before they will be published in the Chrome Web Store and use new Features earlier.
 
-0. open your obsidian vault in the app and install either the local REST API plugin or the omnisearch plugin
-1. test this extension by downloading the [latest released](https://github.com/jk-oster/obsidian-search-for-web/releases) zip file
+0. open your silverbullet vault in the app and install either the local REST API plugin or the omnisearch plugin
+1. test this extension by downloading the [latest released](https://github.com/jk-oster/silverbullet-search-for-web/releases) zip file
 2. extract the files
 3. [install the folder from the chrome extension tab](https://bashvlas.com/blog/install-chrome-extension-in-developer-mode/)
 4. open the settings tab of the extension
@@ -131,10 +131,10 @@ The Extension only requires permissions that are necessary to function properly.
 
 ## How does Vault Lens use my note data?
 
-The extension does all the note processing offline locally on your machine. There is no data sent anywhere other than between your browser and Obsidian. Read more details about the use of data in the [privacy policy](./privacy.md#use-of-user-data).
+The extension does all the note processing offline locally on your machine. There is no data sent anywhere other than between your browser and SilverBullet. Read more details about the use of data in the [privacy policy](./privacy.md#use-of-user-data).
 
 ## How can I use the extension with a search engine that is not officially supported?
 
-If you want to use the live search feature on a different page than on the officially supported search engines e.g. "wikipedia.org" or "eu.startpage.com" then you can use the dedicated extension setting. 
+If you want to use the live search feature on a different page than on the officially supported search engines e.g. "wikipedia.org" or "eu.startpage.com" then you can use the dedicated extension setting.
 
-Add the domain of the search engine to "custom search domains" in the settings and check if search triggers now after reloading the page. In the best case it works out of the box. However, in case the search engine or page does not use common naming conventions for their search inputs and query strings it might not work. Feel free to [open an issue on GitHub](https://github.com/jk-oster/obsidian-search-for-web/issues) so we can find a solution or add it officially to the supported domains.
+Add the domain of the search engine to "custom search domains" in the settings and check if search triggers now after reloading the page. In the best case it works out of the box. However, in case the search engine or page does not use common naming conventions for their search inputs and query strings it might not work. Feel free to [open an issue on GitHub](https://github.com/jk-oster/silverbullet-search-for-web/issues) so we can find a solution or add it officially to the supported domains.

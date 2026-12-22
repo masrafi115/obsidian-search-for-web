@@ -3,14 +3,14 @@ import { store, storeInitialized } from './store.js';
 import { useDebounceFn } from '@vueuse/core';
 import { getNoteService } from './background-services/NoteService.js';
 import { Note } from './types.js';
-import { useObsidianConnection } from './connection.js';
+import { useSilverBulletConnection } from './connection.js';
 import { proxyToPlainObject } from './firefox-util.js';
 
 const noteService = getNoteService();
 
 export function useDedicatedNote() {
 
-    const {restApiStatus, isRestApiConnected} = useObsidianConnection();
+    const {restApiStatus, isRestApiConnected} = useSilverBulletConnection();
 
     const dedicatedNote = ref<Note|null>(null);
     const config = store;
@@ -147,8 +147,8 @@ export function useDedicatedNote() {
         searchForDedicatedNotes(searchString.value).then();
     });
 
-    return { 
-        searchString, 
+    return {
+        searchString,
         dedicatedNote,
         searchResults,
         restApiStatus,

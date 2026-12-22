@@ -34,21 +34,21 @@
    <div class="h-full px-3 py-4 pt-8 lg:pt-12 overflow-y-auto bg-gray-50 dark:bg-gray-800">
       <ul class="mt-14 space-y-2 font-medium">
          <li v-for="item in sidebarItems" :key="item.name">
-            <a :href="item.href" :target="item.href.includes('http') ? '_blank' : ''" :class="item.class ?? ''" 
+            <a :href="item.href" :target="item.href.includes('http') ? '_blank' : ''" :class="item.class ?? ''"
               class="flex items-center justify-between p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group">
                <span class="ms-3">{{ item.name }}</span>
                <OpenLink v-if="item.href.includes('http')" class="h-4"></OpenLink>
             </a>
             <ul v-if="item.children">
                 <li v-for="child in item.children" :key="child.name" class="ml-4">
-                    <a :href="child.href" :target="child.href.includes('http') ? '_blank' : ''" :class="child.class ?? ''" 
+                    <a :href="child.href" :target="child.href.includes('http') ? '_blank' : ''" :class="child.class ?? ''"
                       class="flex items-center justify-between p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group">
                       <span class="ms-3">{{ child.name }}</span>
                       <OpenLink v-if="child.href.includes('http')" class="h-4"></OpenLink>
                     </a>
                     <ul v-if="child.children">
                       <li v-for="grandChild in child.children" :key="grandChild.name" class="ml-8">
-                          <a :href="grandChild.href" :target="grandChild.href.includes('http') ? '_blank' : ''" :class="grandChild.class ?? ''" 
+                          <a :href="grandChild.href" :target="grandChild.href.includes('http') ? '_blank' : ''" :class="grandChild.class ?? ''"
                             class="flex items-center justify-between p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group">
                             <span class="ms-3">{{ grandChild.name }}</span>
                             <OpenLink v-if="grandChild.href.includes('http')" class="h-4"></OpenLink>
@@ -79,9 +79,9 @@
       </h1>
 
       <h2 class="text-3xl mb-6 font-extrabold italic dark:text-white">
-        Shows you and links you to relevant notes inside your Obsidian Vault when you browse the web.
+        Shows you and links you to relevant pages inside your SilverBullet space when you browse the web.
       </h2>
-      
+
       <MarkdownRenderer class="mb-6">
         ### Features & Configuration
 
@@ -90,10 +90,10 @@
       </MarkdownRenderer>
 
       <div class="w-full flex justify-center mb-6">
-        <a href="https://jk-oster.github.io/obsidian-search-for-web/feature-guide.html" target="_blank" class="font-bold text-lg mr-2 inline-flex items-center py-2 px-4 focus:outline-hidden text-white bg-purple-700 focus:ring-4 focus:ring-purple-300 rounded-lg dark:bg-purple-600 dark:hover:bg-purple-700 dark:focus:ring-purple-900">
+        <a href="https://jk-oster.github.io/silverbullet-search-for-web/feature-guide.html" target="_blank" class="font-bold text-lg mr-2 inline-flex items-center py-2 px-4 focus:outline-hidden text-white bg-purple-700 focus:ring-4 focus:ring-purple-300 rounded-lg dark:bg-purple-600 dark:hover:bg-purple-700 dark:focus:ring-purple-900">
           Feature Guide
         </a>
-        <a href="https://jk-oster.github.io/obsidian-search-for-web/getting-started.html" target="_blank" class="font-bold text-lg inline-flex items-center py-2 px-4 focus:outline-hidden text-white bg-purple-700 focus:ring-4 focus:ring-purple-300 rounded-lg dark:bg-purple-600 dark:hover:bg-purple-700 dark:focus:ring-purple-900">
+        <a href="https://jk-oster.github.io/silverbullet-search-for-web/getting-started.html" target="_blank" class="font-bold text-lg inline-flex items-center py-2 px-4 focus:outline-hidden text-white bg-purple-700 focus:ring-4 focus:ring-purple-300 rounded-lg dark:bg-purple-600 dark:hover:bg-purple-700 dark:focus:ring-purple-900">
           Quickstart Manual
         </a>
       </div>
@@ -123,7 +123,7 @@
         <input  ref="file" type="file" id="file" accept=".json" class="block mb-2 w-full text-sm text-gray-900 border border-gray-300 rounded-lg cursor-pointer bg-gray-50 dark:text-gray-400 focus:outline-none dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400" aria-describedby="file_input_help">
 
         <div class="w-full flex justify-between mb-6">
-          <button type="submit" 
+          <button type="submit"
             class="flex items-center p-1.5 mb-2 text-sm font-medium text-gray-900 focus:outline-hidden bg-gray-50 rounded-lg hover:bg-gray-100 hover:text-purple-900 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-500">
             <span>
               Import Settings from JSON
@@ -149,11 +149,11 @@
       </form>
 
       <!-- <h3 id="connection-settings"  class="text-2xl font-extrabold dark:text-white mb-4">
-          Obsidian Connection
+          SilverBullet Connection
       </h3> -->
 
       <hr class="h-px my-8 bg-gray-200 border-0 dark:bg-gray-700">
-      <h3 id="connection-settings" class="text-center mb-6 font-bold text-gray-800 dark:text-gray-200">Obsidian Connection</h3>
+      <h3 id="connection-settings" class="text-center mb-6 font-bold text-gray-800 dark:text-gray-200">SilverBullet Connection</h3>
 
       <form id="settings" name="settings">
         <fieldset>
@@ -163,52 +163,17 @@
           <div class="mb-6">
             <label for="provider"
                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-100">
-              Select Obsidian Search Provider *
+              Select SilverBullet Search Provider *
             </label>
             <select v-model="store.provider" @change="providerChanged" id="provider" name="provider" required
                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
-              <option value="local-rest">Local REST Plugin</option>
-              <option value="omni-search">Omni Search Plugin</option>
+              <option value="silverbullet-rest">SilverBullet REST API</option>
             </select>
           </div>
 
           <div>
             <hr class="h-px my-8 bg-gray-200 border-0 dark:bg-gray-700">
-            <h3 id="omnisearch" class="text-center mb-6 font-bold text-gray-800 dark:text-gray-200">Omnisearch</h3>
-
-            <div class="grid grid-cols-2 gap-2">
-              <div class="mb-6">
-                <label for="protocol"
-                       class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-100">
-                  Select Protocol
-                </label>
-                <select 
-                  v-model="store.protocol" 
-                  @change="checkApi();" 
-                  id="protocol" 
-                  name="protocol" 
-                  required
-                  :class="store.provider === 'omni-search' ? 'border border-solid border-purple-700' : 'border border-gray-300 dark:border-gray-600'"      
-                  class="bg-gray-50 text-gray-900 text-sm rounded-lg block w-full p-2.5 dark:bg-gray-700 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
-                  <option value="http://">HTTP (default - non-encrypted)</option>
-                </select>
-              </div>
-              <div class="mb-6">
-                  <label for="port" class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-100">
-                    Port number
-                  </label>
-                  <input v-model="store.port" 
-                    @change="checkApi();" 
-                    type="number" 
-                    id="port" 
-                    name="port"
-                    :class="store.provider === 'omni-search' ? 'border border-solid border-purple-700' : 'border border-gray-300 dark:border-gray-600'"      
-                    class="shadow-xs bg-gray-50 text-gray-900 text-sm rounded-lg block w-full p-2.5 dark:bg-gray-700 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500 dark:shadow-sm-light"/>
-              </div>
-            </div>
-
-            <hr class="h-px my-8 bg-gray-200 border-0 dark:bg-gray-700">
-            <h3 id="local-rest-api" class="text-center mb-6 font-bold text-gray-800 dark:text-gray-200">Local REST API</h3>
+            <h3 id="silverbullet-rest-api" class="text-center mb-6 font-bold text-gray-800 dark:text-gray-200">SilverBullet REST API</h3>
 
             <div class="grid grid-cols-2 gap-2">
               <div>
@@ -216,13 +181,13 @@
                        class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-100">
                   Select Protocol
                 </label>
-                <select v-model="store.restApiProtocol" 
-                  @change="checkRestApi();" 
-                  id="restApiProtocol" 
-                  name="restApiProtocol" 
+                <select v-model="store.restApiProtocol"
+                  @change="checkRestApi();"
+                  id="restApiProtocol"
+                  name="restApiProtocol"
                   required
                   class="bg-gray-50 text-gray-900 text-sm rounded-lg focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:placeholder-gray-400 dark:text-white dark:focus:border-blue-500"
-                  :class="store.provider === 'local-rest' ? 'border border-solid border-purple-700' : 'border border-gray-300 dark:border-gray-600'">
+                  :class="store.provider === 'silverbullet-rest' ? 'border border-solid border-purple-700' : 'border border-gray-300 dark:border-gray-600'">
                   <option value="https://">HTTPS</option>
                   <option value="http://">HTTP (non-encrypted)</option>
                 </select>
@@ -231,14 +196,14 @@
                   <label for="restApiPort" class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-100">
                     Port number
                   </label>
-                  <input 
-                    v-model="store.restApiPort" 
-                    @change="checkRestApi();" 
-                    type="number" 
-                    id="restApiPort" 
+                  <input
+                    v-model="store.restApiPort"
+                    @change="checkRestApi();"
+                    type="number"
+                    id="restApiPort"
                     name="restApiPort"
                     class="shadow-xs bg-gray-50 text-gray-900 text-sm rounded-lg focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700  dark:placeholder-gray-400 dark:text-white dark:focus:border-blue-500 dark:shadow-sm-light"
-                    :class="store.provider === 'local-rest' ? 'border border-solid border-purple-700' : 'border border-gray-300 dark:border-gray-600'" />
+                    :class="store.provider === 'silverbullet-rest' ? 'border border-solid border-purple-700' : 'border border-gray-300 dark:border-gray-600'" />
                   </div>
             </div>
 
@@ -247,18 +212,18 @@
           <div class="mt-2 mb-6">
             <label for="apiKey"
                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-100">
-              Your Obsidian REST Api Key * (Local REST API only)</label>
-            <input v-model="store.apiKey" 
-                   @change="checkRestApi();" 
+              SilverBullet API Token *</label>
+            <input v-model="store.apiKey"
+                   @change="checkRestApi();"
                    type="text"
                    id="apiKey" name="apiKey"
-                   placeholder="Local REST API Key"
+                   placeholder="SilverBullet API Token"
                    class="shadow-xs bg-gray-50 text-gray-900 text-sm rounded-lg focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:placeholder-gray-400 dark:text-white dark:focus:border-blue-500 dark:shadow-sm-light"
-                   :class="store.provider === 'local-rest' ? 'border border-solid border-purple-700' : 'border border-gray-300 dark:border-gray-600'"      
+                   :class="store.provider === 'silverbullet-rest' ? 'border border-solid border-purple-700' : 'border border-gray-300 dark:border-gray-600'"
                    required />
           </div>
 
-          <p class="mb-6">Troubles with the connection? Find help in the <a href="https://jk-oster.github.io/obsidian-search-for-web/faq.html#how-can-i-troubleshoot-connection-problems-between-obsidian-browser-search-and-obsidian-local-rest-api" class="underline text-purple-600" target="_blank">docs</a>.</p>
+          <p class="mb-6">Troubles with the connection? Find help in the <a href="https://jk-oster.github.io/silverbullet-search-for-web/faq.html#how-can-i-troubleshoot-connection-problems-between-silverbullet-browser-search-and-silverbullet-local-rest-api" class="underline text-purple-600" target="_blank">docs</a>.</p>
 
           <hr class="h-px my-8 bg-gray-200 border-0 dark:bg-gray-700">
           <h3 id="display-settings" class="text-center mb-6 font-bold text-gray-800 dark:text-gray-200">Display Settings</h3>
@@ -284,7 +249,7 @@
             class="mb-6"
             name="showInPageIcon"
             label="Enable toggle icon on page (used to open sidebar)?"
-            docs="https://jk-oster.github.io/obsidian-search-for-web/feature-guide.html#%F0%9F%93%91-sidebar"
+            docs="https://jk-oster.github.io/silverbullet-search-for-web/feature-guide.html#%F0%9F%93%91-sidebar"
             v-model="store.showInPageIcon"
             :checked="store.showInPageIcon">
           </ToggleInput>
@@ -318,7 +283,7 @@
 <!--              <input v-model="store.allowDraggingButton" type="checkbox" id="allowDraggingButton" name="allowDraggingButton"-->
 <!--                     class="sr-only peer" :checked="store.allowDraggingButton"/>-->
 <!--              <div-->
-<!--                  class="w-11 h-6 bg-gray-200 rounded-full peer dark:bg-gray-700 peer-focus:ring-4 peer-focus:ring-purple-300 dark:peer-focus:ring-purple-600 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-purple-obsidian">-->
+<!--                  class="w-11 h-6 bg-gray-200 rounded-full peer dark:bg-gray-700 peer-focus:ring-4 peer-focus:ring-purple-300 dark:peer-focus:ring-purple-600 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-purple-silverbullet">-->
 <!--              </div>-->
 <!--              <span class="ml-3 text-sm font-medium text-gray-900 dark:text-gray-100">-->
 <!--                  Enable dragging and repositioning of toggle icon-->
@@ -334,27 +299,27 @@
             class="mb-6"
             name="dedicatedNoteNotifications"
             label="Enable dedicated Page Notes notifications?"
-            docs="https://jk-oster.github.io/obsidian-search-for-web/feature-guide.html#%F0%9F%94%97-link-hover-messages"
+            docs="https://jk-oster.github.io/silverbullet-search-for-web/feature-guide.html#%F0%9F%94%97-link-hover-messages"
             v-model="store.dedicatedNoteNotifications"
             :checked="store.dedicatedNoteNotifications">
-              If enabled, a tooltip notification will be displayed when hovering over links targeting pages you have created Page Notes. The displayed message can be customized using e.g. "web-message" and other <a class="underline" target="_blank" href="https://jk-oster.github.io/obsidian-search-for-web/frontmatter-fields.html">frontmatter fields</a>.
+              If enabled, a tooltip notification will be displayed when hovering over links targeting pages you have created Page Notes. The displayed message can be customized using e.g. "web-message" and other <a class="underline" target="_blank" href="https://jk-oster.github.io/silverbullet-search-for-web/frontmatter-fields.html">frontmatter fields</a>.
           </ToggleInput>
 
           <ToggleInput
             class="mb-6"
             name="linkHoverDedicatedNoteBadge"
             label="Enable notifications on Link Hover?"
-            docs="https://jk-oster.github.io/obsidian-search-for-web/feature-guide.html#%F0%9F%94%97-link-hover-messages"
+            docs="https://jk-oster.github.io/silverbullet-search-for-web/feature-guide.html#%F0%9F%94%97-link-hover-messages"
             v-model="store.linkHoverDedicatedNoteBadge"
             :checked="store.linkHoverDedicatedNoteBadge">
-              If enabled, a tooltip notification will be displayed when hovering over links targeting pages you have created Page Notes. The displayed message can be customized using e.g. "web-message" and other <a class="underline" target="_blank" href="https://jk-oster.github.io/obsidian-search-for-web/frontmatter-fields.html">frontmatter fields</a>.
+              If enabled, a tooltip notification will be displayed when hovering over links targeting pages you have created Page Notes. The displayed message can be customized using e.g. "web-message" and other <a class="underline" target="_blank" href="https://jk-oster.github.io/silverbullet-search-for-web/frontmatter-fields.html">frontmatter fields</a>.
           </ToggleInput>
 
           <ToggleInput
             class="mb-6"
             name="linkHoverNoteMentions"
             label="Enable link hover notifications when URL is mentioned somewhere in the notes?"
-            docs="https://jk-oster.github.io/obsidian-search-for-web/feature-guide.html#%F0%9F%94%97-link-hover-messages"
+            docs="https://jk-oster.github.io/silverbullet-search-for-web/feature-guide.html#%F0%9F%94%97-link-hover-messages"
             v-model="store.linkHoverNoteMentions"
             :checked="store.linkHoverNoteMentions">
             If enabled, a tooltip notification will be displayed when hovering over links targeting pages have mentioned in a note.
@@ -367,31 +332,31 @@
             class="mb-6"
             name="liveSearch"
             label="Enable Instant Live Search?"
-            docs="https://jk-oster.github.io/obsidian-search-for-web/feature-guide.html#%E2%9A%A1-instant-live-search"
+            docs="https://jk-oster.github.io/silverbullet-search-for-web/feature-guide.html#%E2%9A%A1-instant-live-search"
             v-model="store.liveSearch"
             :checked="store.liveSearch"
             help="Fetch search results already while typing in the searchbar of your search engine">
           </ToggleInput>
 
-          <ToggleInput 
-            v-model="store.useLiveSearchFallback" 
-            :checked="store.useLiveSearchFallback" 
+          <ToggleInput
+            v-model="store.useLiveSearchFallback"
+            :checked="store.useLiveSearchFallback"
             label="Enable Fallback for Instant Live Search"
             help="If enabled, the extension will use URL matching if the Live Search does not return any results initially."
             name="useLiveSearchFallback">
           </ToggleInput>
 
-          <ToggleInput 
-            v-model="store.useUrlMatchFallback" 
-            :checked="store.useUrlMatchFallback" 
+          <ToggleInput
+            v-model="store.useUrlMatchFallback"
+            :checked="store.useUrlMatchFallback"
             label="Enable Page Title Fallback for URL Match"
             help="If enabled, the extension will use the page title for note recall if checking the URL does not return any results initially."
             name="useUrlMatchFallback">
           </ToggleInput>
 
-          <ToggleInput 
-            v-model="store.useUrlMatchHeadingFallback" 
-            :checked="store.useUrlMatchHeadingFallback" 
+          <ToggleInput
+            v-model="store.useUrlMatchHeadingFallback"
+            :checked="store.useUrlMatchHeadingFallback"
             label="Enable Document Heading Fallback for URL Match"
             help="If enabled, the extension will use the page heading (H1) for note recall if checking the URL or title does not return any results."
             name="useUrlMatchHeadingFallback">
@@ -408,7 +373,7 @@
 
           <div class="mb-6">
             <label for="searchUrls" class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-100">
-              Additional Live-Search-Domains *separate urls by <code>,</code> **supports <a class="underline" href="https://developer.mozilla.org/docs/Web/JavaScript/Guide/Regular_expressions" target="_blank">RegExp</a> (<a href="https://jk-oster.github.io/obsidian-search-for-web/feature-guide.html#%E2%9A%A1-instant-live-search" class="underline text-purple-600" target="_blank">docs</a>)
+              Additional Live-Search-Domains *separate urls by <code>,</code> **supports <a class="underline" href="https://developer.mozilla.org/docs/Web/JavaScript/Guide/Regular_expressions" target="_blank">RegExp</a> (<a href="https://jk-oster.github.io/silverbullet-search-for-web/feature-guide.html#%E2%9A%A1-instant-live-search" class="underline text-purple-600" target="_blank">docs</a>)
             </label>
             <input v-model="store.searchUrls" type="text" id="searchUrls" name="searchUrls"
                    placeholder="...additional search domains..."
@@ -431,11 +396,11 @@
             class="mb-6"
             name="embeddedResults"
             label="Enable embed search results on Search-Engines?"
-            docs="https://jk-oster.github.io/obsidian-search-for-web/feature-guide.html#%F0%9F%96%A5%EF%B8%8F-embedded-search-results"
+            docs="https://jk-oster.github.io/silverbullet-search-for-web/feature-guide.html#%F0%9F%96%A5%EF%B8%8F-embedded-search-results"
             v-model="store.embeddedResults"
             :checked="store.embeddedResults">
             Currently supported are:
-  
+
             <template v-for="(page, index) in pageOptions.filter(p => p.sidebar || p.main)">
               <a :href="page.url" class="underline">{{ page.url.replace('https://', '') }}</a>{{ index + 1 >= pageOptions.length ? '' : ', ' }}
             </template>
@@ -445,7 +410,7 @@
             class="mb-6"
             name="nativeResults"
             label="Enable native search embeddings style?"
-            docs="https://jk-oster.github.io/obsidian-search-for-web/feature-guide.html#%F0%9F%96%A5%EF%B8%8F-embedded-search-results"
+            docs="https://jk-oster.github.io/silverbullet-search-for-web/feature-guide.html#%F0%9F%96%A5%EF%B8%8F-embedded-search-results"
             v-model="store.nativeResults"
             :checked="store.nativeResults">
             Native embeddings are currently available for Google, Bing, Kagi and DuckDuckGo. Turn this off if the results take up to much space or if embedded search results look ugly. This may happen due to updates & changes on your search engine.
@@ -474,9 +439,9 @@
           <div class="mb-6">
             <label for="contextLength"
                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-100">
-              Search context length (default 50 characters, Local REST API only)
+              Search context length (default 50 characters)
             </label>
-            <input v-model="store.contextLength" :disabled="store.provider !== 'local-rest'" min="1" max="500"
+            <input v-model="store.contextLength"             :disabled="store.provider !== 'silverbullet-rest'" min="1" max="500"
                    type="number" id="contextLength" name="contextLength"
                    class="shadow-xs bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500 dark:shadow-sm-light"
                    required/>
@@ -485,9 +450,9 @@
           <div class="mb-6">
             <label for="matchCount"
                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-100">
-              Number of matched lines shown per note (default 3, Local REST API only)
+              Number of matched lines shown per note (default 3)
             </label>
-            <input v-model="store.matchCount" :disabled="store.provider !== 'local-rest'" min="0" max="10" type="number"
+            <input v-model="store.matchCount"             :disabled="store.provider !== 'silverbullet-rest'" min="0" max="10" type="number"
                    id="matchCount" name="matchCount"
                    class="shadow-xs bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500 dark:shadow-sm-light"
                    required/>
@@ -506,7 +471,7 @@
           <div class="mb-6">
             <label for="excludes"
                     class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-100">
-              Paths to exclude *separate segments by<code>,</code> **supports <a class="underline" href="https://developer.mozilla.org/docs/Web/JavaScript/Guide/Regular_expressions" target="_blank">RegExp</a> (<a href="https://jk-oster.github.io/obsidian-search-for-web/feature-guide.html#%F0%9F%94%8D-exclude-files" class="underline text-purple-600" target="_blank">docs</a>)
+              Paths to exclude *separate segments by<code>,</code> **supports <a class="underline" href="https://developer.mozilla.org/docs/Web/JavaScript/Guide/Regular_expressions" target="_blank">RegExp</a> (<a href="https://jk-oster.github.io/silverbullet-search-for-web/feature-guide.html#%F0%9F%94%8D-exclude-files" class="underline text-purple-600" target="_blank">docs</a>)
             </label>
             <input v-model="store.excludes" type="text" id="excludes" name="excludes"
                     placeholder="Assets,Template,.excalidraw"
@@ -523,7 +488,7 @@
             <div class="mb-6">
               <label for="pinHotKeyConfig"
                      class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-100">
-                Toggle sidebar (<a href="https://jk-oster.github.io/obsidian-search-for-web/feature-guide.html#⌨%EF%B8%8F-hotkeys" class="underline text-purple-600" target="_blank">docs</a>)
+                Toggle sidebar (<a href="https://jk-oster.github.io/silverbullet-search-for-web/feature-guide.html#⌨%EF%B8%8F-hotkeys" class="underline text-purple-600" target="_blank">docs</a>)
               </label>
               <input v-model="store.pinHotKeyConfig" type="text" id="pinHotKeyConfig" name="pinHotKeyConfig"
                      placeholder="...additional search domains..."
@@ -532,11 +497,11 @@
                 Default <kbd>{{ config.pinHotKeyConfig }}</kbd>
               </span>
             </div>
-  
+
             <div class="mb-6">
               <label for="openPeriodicHotKeyConfig"
                      class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-100">
-                Open periodic note (<a href="https://jk-oster.github.io/obsidian-search-for-web/feature-guide.html#⌨%EF%B8%8F-hotkeys" class="underline text-purple-600" target="_blank">docs</a>)
+                Open periodic note (<a href="https://jk-oster.github.io/silverbullet-search-for-web/feature-guide.html#⌨%EF%B8%8F-hotkeys" class="underline text-purple-600" target="_blank">docs</a>)
               </label>
               <input v-model="store.openPeriodicHotKeyConfig" type="text" id="openPeriodicHotKeyConfig" name="openPeriodicHotKeyConfig"
                      placeholder="...additional search domains..."
@@ -545,11 +510,11 @@
                 Default <kbd>{{ config.openPeriodicHotKeyConfig }}</kbd>
               </span>
             </div>
-            
+
             <div class="mb-6">
               <label for="appendPeriodicHotKeyConfig"
                      class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-100">
-                Append periodic note (<a href="https://jk-oster.github.io/obsidian-search-for-web/feature-guide.html#⌨%EF%B8%8F-hotkeys" class="underline text-purple-600" target="_blank">docs</a>)
+                Append periodic note (<a href="https://jk-oster.github.io/silverbullet-search-for-web/feature-guide.html#⌨%EF%B8%8F-hotkeys" class="underline text-purple-600" target="_blank">docs</a>)
               </label>
               <input v-model="store.appendPeriodicHotKeyConfig" type="text" id="appendPeriodicHotKeyConfig" name="appendPeriodicHotKeyConfig"
                      placeholder="...additional search domains..."
@@ -558,11 +523,11 @@
                 Default <kbd>{{ config.appendPeriodicHotKeyConfig }}</kbd>
               </span>
             </div>
-  
+
             <div class="mb-6">
               <label for="settingsHotKeyConfig"
                      class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-100">
-                Open settings (<a href="https://jk-oster.github.io/obsidian-search-for-web/feature-guide.html#⌨%EF%B8%8F-hotkeys" class="underline text-purple-600" target="_blank">docs</a>)
+                Open settings (<a href="https://jk-oster.github.io/silverbullet-search-for-web/feature-guide.html#⌨%EF%B8%8F-hotkeys" class="underline text-purple-600" target="_blank">docs</a>)
               </label>
               <input v-model="store.settingsHotKeyConfig" type="text" id="settingsHotKeyConfig" name="settingsHotKeyConfig"
                      placeholder="...additional search domains..."
@@ -571,11 +536,11 @@
                 Default <kbd>{{ config.settingsHotKeyConfig }}</kbd>
               </span>
             </div>
-  
+
             <div class="mb-6">
               <label for="searchHotKeyConfig"
                      class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-100">
-                Search vault (<a href="https://jk-oster.github.io/obsidian-search-for-web/feature-guide.html#⌨%EF%B8%8F-hotkeys" class="underline text-purple-600" target="_blank">docs</a>)
+                Search vault (<a href="https://jk-oster.github.io/silverbullet-search-for-web/feature-guide.html#⌨%EF%B8%8F-hotkeys" class="underline text-purple-600" target="_blank">docs</a>)
               </label>
               <input v-model="store.searchHotKeyConfig" type="text" id="searchHotKeyConfig" name="searchHotKeyConfig"
                      placeholder="...additional search domains..."
@@ -593,7 +558,7 @@
           <div class="mb-6">
             <label for="period"
                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-100">
-              Select Period for Periodic Notes * (<a href="https://jk-oster.github.io/obsidian-search-for-web/feature-guide.html#%F0%9F%93%85-daily-note-quick-access" class="underline text-purple-600" target="_blank">docs</a>)
+              Select Period for Periodic Notes * (<a href="https://jk-oster.github.io/silverbullet-search-for-web/feature-guide.html#%F0%9F%93%85-daily-note-quick-access" class="underline text-purple-600" target="_blank">docs</a>)
             </label>
             <select v-model="store.period" id="period" name="period" required
                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
@@ -604,7 +569,7 @@
               <option value="yearly">yearly</option>
             </select>
             <div class="text-xs text-gray-700 dark:text-gray-400 mt-2">
-              If you want to use anything other than "daily" you need to install the <a class="underline" href="obsidian://show-plugin?id=periodic-notes">Periodic Notes Plugin</a> and enable the respecetive periods in its settings.
+              SilverBullet pages can be used for any selected period.
             </div>
           </div>
 
@@ -614,15 +579,15 @@
           <div class="mb-6">
             <label for="vault"
                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-100">
-              Obsidian Vault Name to open Links (only required if you are using multiple vaults)</label>
+              SilverBullet Space Name (optional)</label>
             <input v-model="store.vault" type="text" id="vault" name="vault"
                    placeholder="MyAwesomeSecondBrain"
                    :class="store?.vault?.length != 0 ? 'w-3/4' : 'w-full'"
                    class="inline shadow-xs bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500 dark:shadow-sm-light"
                    required/>
-            <a id="openVault" v-if="store?.vault?.length != 0" :href="'obsidian://open?vault=' + encodeURIComponent(store.vault)"
-               class="ml-2 w-1/4 focus:outline-hidden text-white bg-purple-700 hover:bg-purple-obsidian focus:ring-4 focus:ring-purple-300 font-medium rounded-lg text-sm px-5 py-2.5 mt-2 dark:bg-purple-600 dark:hover:bg-purple-700 dark:focus:ring-purple-900">
-              Test Open Vault</a>
+            <a id="openVault" v-if="store?.vault?.length != 0" :href="store.restApiProtocol + '127.0.0.1:' + store.restApiPort"
+               class="ml-2 w-1/4 focus:outline-hidden text-white bg-purple-700 hover:bg-purple-silverbullet focus:ring-4 focus:ring-purple-300 font-medium rounded-lg text-sm px-5 py-2.5 mt-2 dark:bg-purple-600 dark:hover:bg-purple-700 dark:focus:ring-purple-900">
+              Test Open SilverBullet</a>
           </div>
 
           <hr class="h-px my-8 bg-gray-200 border-0 dark:bg-gray-700">
@@ -633,11 +598,11 @@
         <MarkdownRenderer id="privacy" class="mb-6 max-w-full">
           ## Privacy
 
-          This extension just communicates between your local Obsidian REST Api
+          This extension just communicates between your local SilverBullet REST API
           and the browser. The only data that is stored permanently in the
           browser are the settings you find below. Feel free to check out the
-          code base on [GitHub](https://github.com/jk-oster/obsidian-search-for-web).
-          You can read the full privacy policy [here](https://jk-oster.github.io/obsidian-search-for-web/privacy.html).
+          code base on [GitHub](https://github.com/jk-oster/silverbullet-search-for-web).
+          You can read the full privacy policy [here](https://jk-oster.github.io/silverbullet-search-for-web/privacy.html).
         </MarkdownRenderer>
 
         <h3 id="permissions" class="my-2 text-xl font-semibold text-gray-900 dark:text-white">
@@ -651,7 +616,7 @@
             </li>
           </ul>
           <p>
-            You can read more about the permissions in the <a class="underline" href="https://jk-oster.github.io/obsidian-search-for-web/privacy.html#extension-permissions" target="_blank">here</a>.
+            You can read more about the permissions in the <a class="underline" href="https://jk-oster.github.io/silverbullet-search-for-web/privacy.html#extension-permissions" target="_blank">here</a>.
           </p>
         </div>
 
@@ -664,25 +629,23 @@
           Contribution, questions, pull requests and suggestions for improvements are
           very welcome.
 
-          If you encounter any issues with the extension feel free to open an issue on [GitHub](https://github.com/jk-oster/obsidian-search-for-web/issues).         
-          Looking for documentation? You can find all the details about the extension [here](https://jk-oster.github.io/obsidian-search-for-web).
+          If you encounter any issues with the extension feel free to open an issue on [GitHub](https://github.com/jk-oster/silverbullet-search-for-web/issues).
+          Looking for documentation? You can find all the details about the extension [here](https://jk-oster.github.io/silverbullet-search-for-web).
 
           If you like the extension and want to support me and the project you can do so by [buying me a coffee](https://www.kofi.com/jakobosterberger) and giving the extension some good reviews.
 
           ### Disclaimer
 
-          This is an unofficial browser extension for Obsidian. The project is not sponsored, endorsed or affiliated with Dynalist Inc, the makers of [Obsidian.md](https://obsidian.md). 
-          The obsidian logo is property of https://obsidian.md.
+          This is an unofficial browser extension for SilverBullet. The project is not sponsored, endorsed or affiliated with Dynalist Inc, the makers of [SilverBullet.md](https://silverbullet.md).
+          The silverbullet logo is property of https://silverbullet.md.
 
           ### Credits
 
-          First and foremost big thanks to the creators of [Obsidian.md](https://obsidian.md) for creating
+          First and foremost big thanks to the creators of [SilverBullet.md](https://silverbullet.md) for creating
           such an AWESOME and FREE note taking tool.
 
-          Thanks to the creator of [Obsidian Local REST Api](https://github.com/coddingtonbear/obsidian-local-rest-api)[@Adam Coddington](https://github.com/coddingtonbear) and
-          [Omnisearch](https://github.com/scambier/obsidian-omnisearch)[@Scambier](https://github.com/scambier) for
-          their awesome work. Their efforts make this browser extension possible.
-          
+          Thanks to the SilverBullet team and community for their work on the open REST API and the SilverBullet platform.
+
           Furthermore, kudos to the creator of the [Vite Web Extension Plugin](https://github.com/aklinker1/vite-plugin-web-extension) for enabling fast and easy extension development with Vue!
           Big thanks also to the team of [Flowbite™](https://flowbite.com/) for providing such awesome free Tailwind components!
         </MarkdownRenderer>
@@ -692,7 +655,7 @@
 
   <footer class="bg-white dark:bg-gray-900 p-4 shadow-sm md:p-6">
     <div class="text-sm text-gray-500 dark:text-gray-400 text-right">
-      © 2025 <a href="https://jakobosterberger.com/" target="_blank" class="hover:underline">Jakob Osterberger</a>. All Rights Reserved. Released under the <a href="https://github.com/jk-oster/obsidian-search-for-web/blob/master/LICENSE" target="_blank" class="hover:underline">GPLv3 License</a>.
+      © 2025 <a href="https://jakobosterberger.com/" target="_blank" class="hover:underline">Jakob Osterberger</a>. All Rights Reserved. Released under the <a href="https://github.com/jk-oster/silverbullet-search-for-web/blob/master/LICENSE" target="_blank" class="hover:underline">GPLv3 License</a>.
     </div>
   </footer>
 </template>
@@ -702,7 +665,7 @@ import {computed, ref} from 'vue'
 import type {Theme} from '../types.js';
 import Toast from './Toast.vue';
 import {store} from '../store.js';
-import {useObsidianConnection} from '../connection.js';
+import {useSilverBulletConnection} from '../connection.js';
 import {config, pageOptions,  permissions} from '../config.js';
 import {detectPreferredColorScheme, setColorScheme} from '../theme.js';
 import {usePlatform} from '../platform.js';
@@ -743,17 +706,9 @@ const sidebarItems: NavItem[] = [
         href: '#core-settings'
       },
       {
-        name: 'Obsidian Connection',
+        name: 'SilverBullet Connection',
         href: '#connection-settings',
         children: [
-          {
-            name: 'Omnisearch',
-            href: '#omnisearch'
-          },
-          {
-            name: 'Local REST API',
-            href: '#local-rest-api'
-          },
         ]
       },
       {
@@ -815,7 +770,7 @@ const navbarItems: NavItem[] = [
   },
   {
     name: 'GitHub',
-    href: 'https://github.com/jk-oster/obsidian-search-for-web'
+    href: 'https://github.com/jk-oster/silverbullet-search-for-web'
   }
 ];
 
@@ -879,10 +834,10 @@ function importSettings() {
 	reader.readAsText(file.value.files[0]);
 }
 
-const {throttledConnectionCheck, throttledRestApiConnectionCheck, connectionInfo, restApiStatus} = useObsidianConnection(1000);
+const {throttledConnectionCheck, throttledRestApiConnectionCheck, connectionInfo, restApiStatus} = useSilverBulletConnection(1000);
 
 const url = computed(()=> {
-    return (store.provider === 'local-rest' ? store.restApiProtocol : store.protocol)  + (store.provider === 'local-rest' ? '127.0.0.1' : 'localhost') + ":" + (store.provider === 'local-rest' ? store.restApiPort : store.port) ;
+    return store.restApiProtocol + '127.0.0.1:' + store.restApiPort;
 });
 
 async function checkApi() {
@@ -903,11 +858,7 @@ function setTheme(theme: Theme | null = null) {
 
 function providerChanged() {
   setTimeout(() => {
-    if (store.provider === 'local-rest') {
-      connectionInfo.value = '🔄️ Checking your Obsidian REST API connection'
-    } else {
-      connectionInfo.value = '🔄️ Checking your Obsidian Omnisearch connection'
-    }
+    connectionInfo.value = '🔄️ Checking your SilverBullet REST API connection'
     checkApi().then();
   }, 1);
 }

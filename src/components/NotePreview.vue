@@ -1,6 +1,6 @@
 <template>
   <div ref="popover" popover style="font-size: 16px;" :class="isFullscreen ? 'fullscreen' : ''"
-       class="obsidian-browser-search-popover mt-4 p-4 min-h-48 w-xl max-w-xl lg:max-w-2xl bg-white rounded-[.5em] border border-gray-200 shadow-md dark:bg-gray-900 dark:border-gray-700">
+       class="silverbullet-browser-search-popover mt-4 p-4 min-h-48 w-xl max-w-xl lg:max-w-2xl bg-white rounded-[.5em] border border-gray-200 shadow-md dark:bg-gray-900 dark:border-gray-700">
 
     <div class="absolute flex justify-between items-center top-0 right-0 left-0 border-b px-4 py-2 border-gray-200 bg-gray-50 dark:bg-gray-800">
 
@@ -20,7 +20,7 @@
 
       <div class="inline-flex">
         <a :href="url"
-           title="Open Note in Obsidian"
+           title="Open Note in SilverBullet"
            class="p-1 mr-2 text-xs font-medium text-gray-900 focus:outline-hidden bg-white rounded-[.5em] border border-gray-200 hover:bg-gray-100 hover:text-purple-900 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700">
           <OpenLink class="h-6 w-6"></OpenLink>
         </a>
@@ -75,7 +75,7 @@
 
       <div class="max-h-[85vh] overflow-y-auto">
         <!-- @vue-ignore -->
-        <div v-if="mode === 'preview'" style="max-width: 100%" class="mt-2 prose prose-slate dark:prose-invert obsidian-browser-search-preview-container" v-html="highlight(marked.parse(previewNote ?? ''), searchString)"></div>
+        <div v-if="mode === 'preview'" style="max-width: 100%" class="mt-2 prose prose-slate dark:prose-invert silverbullet-browser-search-preview-container" v-html="highlight(marked.parse(previewNote ?? ''), searchString)"></div>
       </div>
 
     </div>
@@ -119,11 +119,11 @@ const isFullscreen = ref<boolean>(false);
 const unsavedChanges = ref<boolean>(false);
 let easyMDE: any;
 const {
-  previewNote, 
+  previewNote,
   isLoading,
-  fetchPreview, 
-  fetchPeriodic, 
-  saveNote, 
+  fetchPreview,
+  fetchPeriodic,
+  saveNote,
   appendNote,
   savePeriodicNote,
   appendPeriodicNote,
@@ -275,16 +275,16 @@ defineExpose({
 <style>
 @import "../../node_modules/easymde/dist/easymde.min.css";
 
-.obsidian-browser-search-preview-container,
-.obsidian-browser-search-preview-container > span {
+.silverbullet-browser-search-preview-container,
+.silverbullet-browser-search-preview-container > span {
   max-width: 100%;
   width: 100%;
 }
 
-.obsidian-browser-search-preview-container:has(> hr:first-child + h2) > hr:first-child,
-.obsidian-browser-search-preview-container:has(> hr:first-child + h2) > h2:first-of-type,
-.obsidian-browser-search-preview-container > span:has(> hr:first-child + h2) > hr:first-child,
-.obsidian-browser-search-preview-container > span:has(> hr:first-child + h2) > h2:first-of-type {
+.silverbullet-browser-search-preview-container:has(> hr:first-child + h2) > hr:first-child,
+.silverbullet-browser-search-preview-container:has(> hr:first-child + h2) > h2:first-of-type,
+.silverbullet-browser-search-preview-container > span:has(> hr:first-child + h2) > hr:first-child,
+.silverbullet-browser-search-preview-container > span:has(> hr:first-child + h2) > h2:first-of-type {
   display: none;
 }
 

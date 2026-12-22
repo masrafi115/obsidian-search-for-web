@@ -4,13 +4,13 @@
   <div v-if="paginatedResults?.length !== 0">
 
     <div style="display: flex; justify-content: space-between; align-items: center">
-      <h2>Obsidian Search Results</h2>
+      <h2>SilverBullet Search Results</h2>
       <span>
             (<a href="#" @click.prevent="openOptionsPage()">Settings</a>)
           </span>
     </div>
 
-    <div v-for="(item, index) of paginatedResults" class="b_algo relative" data-obsidian-result
+    <div v-for="(item, index) of paginatedResults" class="b_algo relative" data-silverbullet-result
          style="padding-bottom: 10px; padding-top: 10px;">
 
       <h2 class="b_attribution">
@@ -27,7 +27,7 @@
                 </div>
               </div>
               <div class="tptxt">
-                <div class="tptt">Obsidian</div>
+                <div class="tptt">SilverBullet</div>
                 <div class="tpmeta">
                   <div style="line-height: 20px; font-size: 13px;">
                     <cite>{{item.filename ? item.filename : '/'}}</cite>
@@ -53,7 +53,7 @@
 
     </div>
     <button v-if="totalMatches > paginatedResults.length" style="margin-top: 0.5em; margin-bottom: 2em;" @click="showMore()">
-      Show more Obsidian results
+      Show more SilverBullet results
     </button>
   </div>
 

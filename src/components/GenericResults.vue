@@ -7,13 +7,13 @@
       <span style="font-size: 20px;">
           <Logo></Logo>
       </span>
-      <h2 style="padding: 0;" class="my-0 mr-1 p-0 text-lg leading-1 text-gray-900 dark:text-white">&nbspObsidian Search Results&nbsp</h2>
+      <h2 style="padding: 0;" class="my-0 mr-1 p-0 text-lg leading-1 text-gray-900 dark:text-white">&nbspSilverBullet Search Results&nbsp</h2>
       <span style="padding: 0;" class="my-0 p-0 text-xs leading-1 text-gray-600 dark:text-gray-400">
             (<a href="#" @click.prevent="openOptionsPage()">Settings</a>)
       </span>
     </div>
 
-    <div class="obsidian-search-highlight-area w-full">
+    <div class="silverbullet-search-highlight-area w-full">
       <template v-if="layout === 'slider'">
         <Splide :options="{rewind: false, perPage: perPage, perMove: perPage, omitEnd: true}">
           <template v-for="note of searchResults" :key="note.score">
@@ -48,7 +48,7 @@
             class="px-3 py-2 text-xs text-center text-gray-900 bg-white border border-gray-300 focus:outline-none hover:bg-gray-100 focus:ring-4 focus:ring-gray-100 font-medium rounded-[.5em] me-2 mb-2 dark:bg-gray-800 dark:text-white dark:border-gray-600 dark:hover:bg-gray-700 dark:hover:border-gray-600 dark:focus:ring-gray-700"
             v-if="totalMatches > paginatedResults.length && layout !== 'slider'"
             @click="showMore()">
-      Show more Obsidian results
+      Show more SilverBullet results
     </button>
   </div>
 
@@ -92,7 +92,7 @@ function openOptionsPage() {
 <style scoped>
 @import "../style/main.css";
 
-.obsidian-search-highlight-area .p-3 {
+.silverbullet-search-highlight-area .p-3 {
   padding: 0.75em !important;
 }
 </style>

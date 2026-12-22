@@ -14,10 +14,10 @@ const state: UnwrapNestedRefs<{ store: ExtensionConfig }> = reactive({
 export const store: UnwrapNestedRefs<ExtensionConfig> = state.store;
 export const storeInitialized = ref<boolean>(false);
 
-function once(fn: Function|null, context: any = null) { 
+function once(fn: Function|null, context: any = null) {
     let result: any = undefined;
     let called = false;
-    return function() { 
+    return function() {
         if (fn && !called) {
             called = true;
             // @ts-ignore
@@ -54,7 +54,7 @@ async function loadAllFromExtStorageToStore() {
         store.protocol = data.protocol;
         store.restApiPort = Number(data.restApiPort);
         store.port = Number(data.port);
-        store.provider = data.provider;
+        store.provider = data.provider === 'silverbullet-rest' ? 'silverbullet-rest' : 'silverbullet-rest';
         store.apiKey = data.apiKey;
         store.searchUrls = data.searchUrls;
         store.excludes = data.excludes;
@@ -78,18 +78,18 @@ async function loadAllFromExtStorageToStore() {
         store.matchCount = Number(data.matchCount);
         store.highlight = Boolean(data.highlight);
         store.highlighting = Boolean(data.highlighting);
-        
+
         store.embeddedResults = Boolean(data.embeddedResults);
         store.nativeResults = Boolean(data.nativeResults);
         store.preferSidebarEmbeddings = Boolean(data.preferSidebarEmbeddings);
-        
+
         store.theme = data.theme;
         store.period = data.period;
-        
+
         store.dedicatedNoteNotifications = Boolean(data.dedicatedNoteNotifications);
         store.linkHoverDedicatedNoteBadge = Boolean(data.linkHoverDedicatedNoteBadge);
         store.linkHoverNoteMentions = Boolean(data.linkHoverNoteMentions);
-        
+
         store.pinHotKeyConfig = data.pinHotKeyConfig;
         store.openPeriodicHotKeyConfig = data.openPeriodicHotKeyConfig;
         store.appendPeriodicHotKeyConfig = data.appendPeriodicHotKeyConfig;

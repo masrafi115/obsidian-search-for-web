@@ -5,7 +5,7 @@ lastUpdated: true
 
 # Roadmap
 
-Want to have a say in the future of Vault Lens? You have a great idea for a feature the extension is still missing? Please open up a [FEATURE REQUEST] on [github issues](https://github.com/jk-oster/obsidian-search-for-web/issues). Any feedback and suggestions are welcome.
+Want to have a say in the future of Vault Lens? You have a great idea for a feature the extension is still missing? Please open up a [FEATURE REQUEST] on [github issues](https://github.com/jk-oster/silverbullet-search-for-web/issues). Any feedback and suggestions are welcome.
 
 ## Future
 
@@ -36,7 +36,7 @@ Want to have a say in the future of Vault Lens? You have a great idea for a feat
 
 ## Version >= 2.3.4
 
-- ✅ Dedicated Page Notes compatible with [Obsidian Web](https://github.com/coddingtonbear/obsidian-web)
+- ✅ Dedicated Page Notes compatible with [SilverBullet Web](https://github.com/coddingtonbear/silverbullet-web)
     - ✅ Notifications Messages when Page has dedicated Page Note `url` & `web-message`
     - ✅ Url aliases & wildcards for matching `url-aliases`
     - ✅ Link Hover Badge Messages `web-badge-color`

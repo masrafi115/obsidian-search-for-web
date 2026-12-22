@@ -3,7 +3,7 @@ import { defineConfig, HeadConfig } from 'vitepress'
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
   title: "Vault Lens",
-  description: "Search your Obsidian notes simultaneously as you type your search in your favorite search engine.",
+  description: "Search your SilverBullet notes simultaneously as you type your search in your favorite search engine.",
   lastUpdated: true,
 
   transformHead: ({ pageData }) => {
@@ -18,19 +18,19 @@ export default defineConfig({
     head.push(['link', { rel: 'manifest', href: '/site.webmanifest' }])
     head.push(['script', { id: 'matomo', src: '/matomo.js' }])
     head.push(['script', { id: 'link', type: 'module', src: '/link.js' }])
-    
+
     return head
   },
 
   sitemap: {
     hostname: 'https://vaultlens.com'
   },
-  
+
   // https://vitepress.dev/reference/default-theme-config
   themeConfig: {
 
     editLink: {
-      pattern: 'https://github.com/jk-oster/obsidian-search-for-web/edit/master/docs/:path'
+      pattern: 'https://github.com/jk-oster/silverbullet-search-for-web/edit/master/docs/:path'
     },
 
     search: {
@@ -63,7 +63,7 @@ export default defineConfig({
     ],
 
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/jk-oster/obsidian-search-for-web' }
+      { icon: 'github', link: 'https://github.com/jk-oster/silverbullet-search-for-web' }
     ],
 
     footer: {

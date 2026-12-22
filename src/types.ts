@@ -2,7 +2,7 @@ export type Color = string;
 export type State = string;
 export type Mode = string;
 export type Theme = 'device' | 'auto' | 'light' | 'dark';
-export type SearchProvider = 'local-rest' | 'omni-search';
+export type SearchProvider = 'silverbullet-rest';
 export type SearchMode = 'search' | 'urlMatch';
 export type PreviewOpenMode = 'append' | 'preview' | 'edit';
 export type PreviewType = 'vault' | 'periodic';
@@ -69,7 +69,7 @@ export interface ExtensionConfig {
     version: string,
     apiKey: string,
     vault: string,
-    openObsidianUri: string,
+    openSilverBulletUri: string,
     protocol: 'https://' | 'http://',
     restApiProtocol: 'https://' | 'http://',
     provider: SearchProvider,
@@ -102,7 +102,7 @@ export interface ExtensionConfig {
     dedicatedNoteNotifications: boolean,
     linkHoverDedicatedNoteBadge: boolean,
     linkHoverNoteMentions: boolean,
-    
+
     pinHotKeyConfig: string,
     openPeriodicHotKeyConfig: string,
     appendPeriodicHotKeyConfig: string,

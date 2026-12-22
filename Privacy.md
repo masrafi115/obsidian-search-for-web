@@ -6,7 +6,7 @@ This Data Privacy Statement outlines the handling of user data by the Vault Lens
 
 The extension does not collect any user data, such as personal information or usage statistics. It does not store any data on the user's device, and all data is handled in memory.
 
-It only sends the search query to a obsidian service locally running on the users machine to retrieve the search results.
+It only sends the search query to a silverbullet service locally running on the users machine to retrieve the search results.
 
 ## Use of User Data
 

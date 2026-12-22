@@ -39,10 +39,10 @@ export const config: ExtensionConfig = {
     version: MIGRATION,
     apiKey: "",
     vault: "",
-    openObsidianUri: "obsidian://open?vault=",
+    openSilverBulletUri: "",
     restApiProtocol: "http://",
-    restApiPort: 27123,
-    provider: "local-rest", // local-rest, omni-search
+    restApiPort: 3000,
+    provider: "silverbullet-rest",
     protocol: "http://",
     port: 51361,
     show: false,
@@ -178,7 +178,7 @@ type Permission = {
 export const permissions: Permission[] = [
     {
         name: 'storage',
-        icon: '💾', 
+        icon: '💾',
         text: 'This is required to store your settings and preferences.'
     },
     {
@@ -224,7 +224,7 @@ export const features: Feature[] = [
         title: 'Embedded Search Results',
         titleHref: '#embeddedResults',
         icon: '🖥️',
-        text: 'See relevant Obsidian notes directly within your searches. Most popular search engines supported.',
+        text: 'See relevant SilverBullet notes directly within your searches. Most popular search engines supported.',
     },
     {
         title: 'Quick Note Preview',
@@ -247,6 +247,6 @@ export const features: Feature[] = [
         title: 'Choose Search Provider',
         titleHref: '#vault',
         icon: '⭐',
-        text: 'Choose how you search — integrates with Omnisearch and Obsidian REST API plugin to power your extension.'
+        text: 'Choose how you search — powered by the SilverBullet REST API.'
     }
 ]
