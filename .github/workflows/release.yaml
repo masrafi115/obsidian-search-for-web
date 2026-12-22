@@ -38,11 +38,28 @@ jobs:
       - name: Check types and build Firefox add-on
         run: npm run check-types && npm run build-firefox
 
-      - name: Package Firefox add-on
+      - name: Sign Firefox add-on for direct distribution
+        env:
+          AMO_API_KEY: ${{ secrets.AMO_JWT_ISSUER }}
+          AMO_API_SECRET: ${{ secrets.AMO_JWT_SECRET }}
         run: |
           mkdir -p release
-          cd dist/firefox
-          zip -r "../../release/vault-lens-firefox-${RELEASE_TAG}.xpi" .
+          if [[ -z "${AMO_API_KEY}" || -z "${AMO_API_SECRET}" ]]; then
+            echo "Configure AMO_JWT_ISSUER and AMO_JWT_SECRET repository secrets to sign the Firefox add-on." >&2
+            exit 1
+          fi
+          npx --yes web-ext@10.10.0 sign \
+            --channel=unlisted \
+            --source-dir=dist/firefox \
+            --artifacts-dir=release \
+            --api-key="${AMO_API_KEY}" \
+            --api-secret="${AMO_API_SECRET}"
+          signed_xpi="$(find release -maxdepth 1 -type f -name '*.xpi' -print -quit)"
+          if [[ -z "${signed_xpi}" ]]; then
+            echo "AMO signing completed without producing an XPI." >&2
+            exit 1
+          fi
+          mv "${signed_xpi}" "release/vault-lens-firefox-${RELEASE_TAG}.xpi"
 
       - name: Create GitHub release
         env:
@@ -52,4 +69,9 @@ jobs:
           if [[ "${RELEASE_TAG}" == *"-beta"* || "${RELEASE_TAG}" == *"-alpha"* || "${RELEASE_TAG}" == *"-rc"* ]]; then
             args+=(--prerelease)
           fi
-          gh release create "${RELEASE_TAG}" "release/vault-lens-firefox-${RELEASE_TAG}.xpi" "${args[@]}"
+          asset="release/vault-lens-firefox-${RELEASE_TAG}.xpi"
+          if gh release view "${RELEASE_TAG}" >/dev/null 2>&1; then
+            gh release upload "${RELEASE_TAG}" "${asset}" --clobber
+          else
+            gh release create "${RELEASE_TAG}" "${asset}" "${args[@]}"
+          fi
